@@ -1,22 +1,32 @@
-.hero {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: var(--space-2xl) clamp(1rem, 4vw, 4rem);
-  text-align: center;
+/*
+ * The scene is one tall canvas. Photos are absolutely positioned inside it
+ * (top in vh, left in %), so the layout can overlap like a scrapbook.
+ * --scene-h is the total height in vh; --y-scale stretches every photo's
+ * top position. Phones are tall and narrow, so the layout is squashed
+ * vertically there to keep prints overlapping.
+ */
+ .hero{
+  padding-top: 6rem;
+   margin-bottom:-4rem;
+  
+ }
+.hero > img{
+ margin-bottom: 1rem;
 }
 
-.title {
-  font-family: var(--font-display);
+.scene {
+  --scene-h: 300;
+  --y-scale: 1.5;
+
+  position: relative;
+  height: calc(var(--scene-h) * var(--y-scale) * 1vh);
+  overflow: clip; /* hide parallax overshoot without breaking sticky/scroll */
+
 }
 
-.description {
-  max-width: 40ch;
-}
-
-.imageWrapper {
-  width: min(400px, 80vw);
-  margin-top: var(--space-lg);
+@media (max-width: 760px) {
+  .scene {
+    --y-scale: 0.62; /* only used by items without a `mobile` position */
+    height: 205vh;
+  }
 }

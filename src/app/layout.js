@@ -82,11 +82,11 @@ export default function RootLayout({ children }) {
         <a href="#main" className="skipLink">
           Skip to content
         </a>
-        <Nav />
-        <MobileNav />
+        {/* <Nav /> */}
+        {/* <MobileNav /> */}
         <SmoothScroll>
           <main id="main">{children}</main>
-          <Footer />
+          {/* <Footer /> */}
         </SmoothScroll>
       </body>
     </html>

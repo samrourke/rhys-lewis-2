@@ -64,14 +64,19 @@ html {
 body {
   min-height: 100dvh;
   background:  var(--background);
-  color:       var(--foreground);
+  color:       #375e88;
   font-family: var(--font-sans);
   font-size:   var(--fs-body);
   line-height: 1.6;
   -webkit-font-smoothing:  antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  background-image: url('/texture-1200-0.png');
+  background-repeat: repeat;
 }
+
+
+
 
 
 /* ── Typography ───────────────────────────────────────────── */

@@ -1,0 +1,73 @@
+/* Positioned exactly like a Photo (see components/Photo/photo.module.css) */
+.anchor {
+  --width: calc(var(--w) * 1vw);
+
+  position: absolute;
+  top: calc(var(--y) * var(--y-scale, 1) * 1vh);
+  left: min(calc(var(--x) * 1%), calc(100% - var(--width) - 2vw));
+  width: var(--width);
+  color: #375e88;
+}
+
+.parallax {
+  will-change: transform;
+}
+
+/* ── Text styles ─────────────────────────────────────────── */
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 0.6em;
+}
+
+.huge,
+.big {
+  font-family: var(--font-serif);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.88;
+  margin: 0;
+}
+
+.huge {
+  font-size: clamp(3.5rem, 11vw, 12rem);
+}
+
+.big {
+  font-size: clamp(2.4rem, 5.6vw, 6.5rem);
+}
+
+.big em,
+.huge em {
+  font-weight: 300;
+  font-style: italic;
+}
+
+.link {
+  display: inline-block;
+  margin-top: 1.4em;
+  padding-bottom: 0.2em;
+  border-bottom: 1px solid currentColor;
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  transition: color var(--duration) var(--ease);
+}
+
+.link:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 760px) {
+  .anchor {
+    --width: var(--mw, min(calc(var(--w) * 1.6vw), 90vw));
+    top: var(--my, calc(var(--y) * var(--y-scale, 1) * 1vh));
+    left: min(var(--mx, calc(var(--x) * 0.7%)), calc(100% - var(--width) - 4vw));
+  }
+}

@@ -56,10 +56,11 @@ export const site = {
   priceRange: "", // e.g. "££" or "£450 - £750"
 
   nav: [
-    { name: "Home", href: "/" },
-    { name: "Services", href: "/services" },
-    { name: "About", href: "/about" },
-    { name: "Contact", href: "/contact" },
+    { name: "Home", href: "/", id: "home" },
+    { name: "Tour", href: "/tour", id: "tour" },
+    { name: "Services", href: "/services", id: "services" },
+    { name: "About", href: "/about", id: "about" },
+    { name: "Contact", href: "/contact", id: "contact" },
   ],
 };
 

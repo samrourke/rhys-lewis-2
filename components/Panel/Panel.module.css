@@ -1,0 +1,14 @@
+.panel {
+  position: relative;
+  z-index: 3; /* above far prints and copy, below close prints */
+  width: calc(var(--w) * 1vw);
+  margin-top: calc(var(--y) * 1vh);
+  margin-left: calc(var(--x) * 1%);
+}
+
+@media (max-width: 760px) {
+  .panel {
+    width: auto;
+    margin: var(--my, 20vh) 4vw 0;
+  }
+}

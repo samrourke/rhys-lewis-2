@@ -1,0 +1,162 @@
+/*
+ * Each date is a ticket stub: paper texture, a dashed tear line and two
+ * notches punched out where the stub would tear off.
+ */
+.list {
+  --ink: #375e88; /* matches the copy colour */
+  --paper: #f6f1e7;
+  --stub: 8.5rem; /* width of the tear-off end */
+  --notch: 0.55rem;
+
+  display: grid;
+  gap: 0.9rem;
+  /* drop-shadow (not box-shadow) so the shadow follows the notched shape */
+  filter: drop-shadow(0 1px 1px rgb(45 36 28 / 0.25))
+    drop-shadow(0 8px 14px rgb(45 36 28 / 0.12));
+}
+
+.stub {
+  --tilt: -0.4deg;
+
+  display: grid;
+  grid-template-columns: 5.5rem 1fr var(--stub);
+  color: var(--ink);
+  background: var(--paper) url("/texture-1200-0.png") center / 600px;
+  background-blend-mode: multiply;
+  transform: rotate(var(--tilt));
+  transition: transform 0.35s var(--ease);
+
+  /* Punch a notch out of the top and bottom edge at the tear line */
+  --at: calc(100% - var(--stub));
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at var(--at) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle var(--notch) at var(--at) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  mask:
+    radial-gradient(circle var(--notch) at var(--at) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle var(--notch) at var(--at) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+}
+
+.stub:nth-child(even) {
+  --tilt: 0.35deg;
+}
+
+.stub:hover {
+  transform: rotate(0deg) translateY(-2px);
+}
+
+/* ── Date ─────────────────────────────────────────────────── */
+.date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 0;
+  border-right: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
+}
+
+.day {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.month {
+  font-size: var(--fs-small);
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+/* ── City + venue ─────────────────────────────────────────── */
+.where {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 1rem 1.25rem;
+}
+
+.city {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h4);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.venue {
+  font-size: var(--fs-small);
+  opacity: 0.75;
+}
+
+/* ── Tear-off end ─────────────────────────────────────────── */
+.action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.75rem;
+  border-left: 2px dashed color-mix(in srgb, var(--ink) 40%, transparent);
+}
+
+.tickets {
+  padding: 0.65em 1.1em;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background var(--duration) var(--ease);
+}
+
+.tickets:hover {
+  background: var(--accent);
+}
+
+/* A rubber stamp, slightly crooked */
+.soldOut {
+  padding: 0.3em 0.6em;
+  border: 2px solid currentColor;
+  color: #a3402f;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: rotate(-7deg);
+  opacity: 0.8;
+}
+
+.empty {
+  color: #375e88;
+}
+
+@media (max-width: 760px) {
+  .list {
+    --stub: 6.75rem;
+  }
+
+  .stub {
+    grid-template-columns: 4rem 1fr var(--stub);
+  }
+
+  .day {
+    font-size: 1.7rem;
+  }
+
+  .where {
+    padding: 0.85rem 0.9rem;
+  }
+
+  .tickets {
+    padding: 0.6em 0.8em;
+    letter-spacing: 0.12em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stub {
+    transition: none;
+  }
+}
