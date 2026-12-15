@@ -80,18 +80,24 @@ export const site = {
 
   // schema.org type — e.g. "LocalBusiness", "ProfessionalService",
   // "WeddingService", "MusicGroup", "Person", "Organization".
-  schemaType: "LocalBusiness",
+  schemaType: "MusicGroup",
   priceRange: "", // e.g. "££" or "£450 - £750"
 
   nav: [
     { name: "Home", href: "/", id: "home" },
     { name: "Tour", href: "/tour", id: "tour" },
-    { name: "Services", href: "/services", id: "services" },
-    { name: "About", href: "/about", id: "about" },
-    { name: "Contact", href: "/contact", id: "contact" },
+    { name: "Music", href: "/#listen", id: "listen" },
+    // External store.
+    {
+      name: "Store",
+      href: "https://shop.rhyslewisofficial.com/",
+      id: "merch",
+      external: true,
+    },
   ],
 };
 
-export const socialLinks = Object.entries(site.socials)
-  .filter(([, href]) => href)
-  .map(([name, href]) => ({ name, href }));
+// [{ name, href }] for every social with a link (used by JsonLd's sameAs)
+export const socialLinks = site.socials
+  .filter((s) => s.link)
+  .map((s) => ({ name: s.platform, href: s.link }));

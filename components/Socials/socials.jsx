@@ -1,33 +1,42 @@
 import styles from "./socials.module.css";
 import { site } from "@/src/config/site";
 
-export default function Socials(links, radius) {
-  const socials = site.socials;
-  const checkList = links.links;
+/**
+ * Round social icons, picked by platform name from site.socials.
+ *
+ *  <Socials links={["Spotify", "Apple"]} size={48} />
+ *
+ * The icon is drawn in the text colour (`currentColor`) through a CSS
+ * mask, so it's cream on the blue footer and blue on the page without
+ * needing separate artwork. size is in px (a "60px" string works too).
+ */
+export default function Socials({ links, size = 60, className = "" }) {
+  const px = parseFloat(size);
 
   return (
-    <div className={styles.socials}>
-      {checkList.map((s, i) => {
-        let val = socials.find((social) => social.platform === s);
+    <ul className={`${styles.socials} ${className}`} style={{ "--size": `${px}px` }}>
+      {links.map((name) => {
+        const social = site.socials.find((s) => s.platform === name);
+        if (!social?.link) return null;
+
         return (
-          <a
-            key={i}
-            href={val.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.socialLink}
-            aria-label={val.platform}
-            style={{ width: `${radius}px`, height: `${radius}px` }}
-          >
-            <img
-              src={val.image}
-              alt={val.platform}
-              className={styles.icon}
-              style={{ width: `${radius}px`, height: `${radius}px` }}
-            />
-          </a>
+          <li key={name}>
+            <a
+              href={social.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.socialLink}
+              aria-label={`${social.platform} (opens in a new tab)`}
+            >
+              <span
+                className={styles.icon}
+                style={{ "--icon": `url("${social.image}")` }}
+                aria-hidden="true"
+              />
+            </a>
+          </li>
         );
       })}
-    </div>
+    </ul>
   );
 }

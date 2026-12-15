@@ -25,17 +25,17 @@ const PHOTOS = [
     rotate: 1.5,
     mobile: { x: 46, y: 3, width: 50 },
   },
-  {
-    image: "/photos/arms.jpg",
-    alt: "",
-    ratio: PORTRAIT,
-    depth: "close",
-    x: 9,
-    y: 38,
-    width: 19,
-    rotate: -3,
-    mobile: { x: 58, y: 116, width: 38 },
-  },
+  // {
+  //   image: "/photos/arms.jpg",
+  //   alt: "",
+  //   ratio: PORTRAIT,
+  //   depth: "close",
+  //   x: 9,
+  //   y: 38,
+  //   width: 19,
+  //   rotate: -3,
+  //   mobile: { x: 58, y: 116, width: 38 },
+  // },
   {
     image: "/photos/hug.jpg",
     alt: "",
@@ -74,8 +74,8 @@ export default function TourChapter({ headingLevel = 2 }) {
       ))}
 
       <Copy x={8} y={6} width={50} mobile={{ x: 6, y: 4, width: 60 }}>
-        <p className={copy.eyebrow}>Live</p>
-        <Heading className={copy.huge}>Tour</Heading>
+        {/* <p className={copy.eyebrow}>Live</p> */}
+        <Heading className={copy.huge}>Live</Heading>
       </Copy>
 
       <Panel x={30} y={30} width={44} mobile={{ y: 26 }}>

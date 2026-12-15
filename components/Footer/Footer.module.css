@@ -1,44 +1,205 @@
 .footer {
+  --cream: #f6f1e7;
+  --accent: #e9c9a0; /* warm sand: the site red is too dark on blue */
+
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--space-xl);
-  padding: var(--space-xl) clamp(1rem, 4vw, 4rem) var(--space-lg);
-  background: var(--foreground);
-  color: var(--background);
+  gap: clamp(3rem, 6vw, 5rem);
+  margin-top: 4rem; /* room for the torn edge */
+  padding: clamp(4rem, 8vw, 7rem) clamp(1.25rem, 4vw, 4rem) 1.5rem;
+  color: var(--cream);
+  /* Same paper texture as the prints, tinted blue */
+  background: var(--text) url("/texture-1200-0.png") center / 600px;
+  background-blend-mode: multiply;
 }
 
+/* Torn top edge, like the last page ripped out of the book */
+.footer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 1px);
+  height: 18px;
+  background: inherit;
+  background-blend-mode: multiply; /* not inherited, so set it again */
+  /* Irregular points along the top so it reads as torn, not zig-zag */
+  clip-path: polygon(
+    0% 100%, 0% 55%, 1.9% 20%, 4.6% 18%,
+    5.7% 28%, 8.4% 17%, 10.6% 47%, 12.0% 22%,
+    14.3% 49%, 16.7% 35%, 18.6% 31%, 21.0% 64%,
+    22.9% 43%, 25.4% 54%, 27.1% 71%, 29.3% 17%,
+    31.6% 20%, 33.9% 65%, 35.2% 62%, 37.0% 18%,
+    39.1% 68%, 41.4% 27%, 44.3% 66%, 45.3% 38%,
+    47.8% 43%, 49.9% 76%, 52.5% 60%, 54.4% 26%,
+    55.9% 53%, 58.7% 20%, 60.3% 26%, 62.7% 30%,
+    64.5% 78%, 66.5% 62%, 68.2% 17%, 70.4% 33%,
+    73.0% 43%, 75.4% 50%, 77.6% 33%, 79.6% 61%,
+    81.0% 71%, 83.3% 36%, 86.0% 31%, 87.8% 24%,
+    89.8% 23%, 91.5% 64%, 93.9% 33%, 96.2% 40%,
+    97.6% 30%, 100% 50%, 100% 100%
+  );
+}
+
+/* ── Sign-off + nav ───────────────────────────────────────── */
 .top {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--space-lg);
-}
-
-.brand {
-  font-family: var(--font-display);
-  font-size: var(--fs-h3);
-  line-height: 1;
-}
-
-.links {
-  display: flex;
   flex-direction: column;
-  gap: var(--space-sm);
-  text-transform: uppercase;
-  font-size: var(--fs-small);
-  letter-spacing: 0.08em;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 3rem;
 }
 
-.links a:hover {
+.eyebrow,
+.listen,
+.bottom {
+  font-size: var(--fs-small);
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  margin: 0 0 0.8rem;
+  opacity: 0.8;
+}
+
+.album {
+  max-width: 14ch;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 5vw, 5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.92;
+}
+
+.album em {
+  font-weight: 300;
+}
+
+.listen {
+  display: inline-block;
+  margin-top: 1.6rem;
+  padding-bottom: 0.2em;
+  border-bottom: 1px solid currentColor;
+}
+.nav{
+  
+  margin: 0 auto;
+}
+
+.nav ul {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav a {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.1;
+  transition: color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+.listen,
+.toTop,
+.bottom a {
+  transition: color 0.25s var(--ease);
+}
+
+.nav a:hover {
+  transform: translateX(-6px);
+}
+
+.nav a:hover,
+.listen:hover,
+.bottom a:hover {
   color: var(--accent);
 }
 
+.footer a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* ── Socials + logo ───────────────────────────────────────── */
+.socials {
+  justify-content: flex-start;
+  margin: 0 auto;
+}
+
+.logo {
+  aspect-ratio: 9000 / 752;
+  width: 100%;
+  background: currentColor;
+  -webkit-mask: url("/rhys-logo.png") center / contain no-repeat;
+  mask: url("/rhys-logo.png") center / contain no-repeat;
+}
+
+.album {
+  aspect-ratio: 9000 / 752;
+  width: 100%;
+  background: currentColor;
+  -webkit-mask: url("/album-title.png") center / contain no-repeat;
+  mask: url("/album-title.png") center / contain no-repeat;
+  margin-top: -3rem;
+}
+
+
+
+/* ── Small print ──────────────────────────────────────────── */
 .bottom {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: var(--space-md);
-  padding-top: var(--space-md);
-  border-top: 1px solid currentColor;
-  font-size: var(--fs-small);
+  align-items: center;
+  gap: 0.75rem 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  font-size: 0.7rem;
+}
+
+.bottom p {
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav ul {
+    align-items: flex-start;
+  }
+
+  .nav a:hover {
+    transform: translateX(6px);
+  }
+
+  .socials {
+    justify-content: center;
+  }
+
+  .bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav a {
+    transition: none;
+  }
 }

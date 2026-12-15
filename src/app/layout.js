@@ -86,7 +86,7 @@ export default function RootLayout({ children }) {
         {/* <MobileNav /> */}
         <SmoothScroll>
           <main id="main">{children}</main>
-          {/* <Footer /> */}
+          <Footer />
         </SmoothScroll>
       </body>
     </html>

@@ -9,7 +9,8 @@
   /* Colours — override per project */
   --background: #ECE6D9;
   --foreground: #39322C;
---text: #375e88;
+  --text: #375e88;
+  --accent: #a3402f; /* hovers + focus outlines; the sold-out stamp red */
 
   /* Typography */
   --font-sans:    var(--font-body), Arial, Helvetica, sans-serif;

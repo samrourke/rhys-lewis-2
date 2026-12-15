@@ -1,20 +1,45 @@
-.socials{
+.socials {
   display: flex;
-  gap: 1rem;
-  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: calc(var(--size) * 0.3);
   align-items: center;
   justify-content: center;
-  width:100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .socialLink {
-  width: 60px; height: 60px;
-  display: grid; place-items: center;
-  border-radius: 999px;
-  filter: invert(1);
-  background-color: rgb(26, 26, 26);
-  backdrop-filter: blur(4px);
-  transition: transform .2s ease, background .2s ease, border-color .2s ease;
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  color: inherit;
+  transition: transform 0.25s var(--ease), color 0.25s var(--ease);
 }
-.socialLink:hover { transform: translateY(-1px); background: black;}
-.icon { width: 60px; height: 60px; filter: invert(1) brightness(100%); }
+
+.socialLink:hover {
+  transform: translateY(-3px) rotate(-4deg);
+  color: var(--accent, currentColor);
+}
+
+.socialLink:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* The SVG is used as a stencil; the colour comes from the link */
+.icon {
+  width: 100%;
+  height: 100%;
+  background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .socialLink {
+    transition: none;
+  }
+}

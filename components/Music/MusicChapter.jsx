@@ -75,7 +75,7 @@ export default function MusicChapter({ headingLevel = 2 }) {
       ))}
 
       <Copy x={8} y={6} width={44} mobile={{ x: 6, y: 4, width: 60 }}>
-        <p className={copy.eyebrow}>Listen</p>
+        {/* <p className={copy.eyebrow}>Listen</p> */}
         <Heading className={copy.huge}>Music</Heading>
       </Copy>
 

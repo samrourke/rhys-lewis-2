@@ -138,7 +138,26 @@ export default function Home() {
           <a className={copy.link} href="#listen">
             Listen now
           </a>
-          <Socials links={streamingLinks} radius="60px" />
+          <Socials links={streamingLinks} size={60} />
+        </Copy>
+        <Copy x={82} y={195} width={34} mobile={{ x: 8, y: 168, width: 84 }}>
+          <a
+            href="https://rhyslewis.os.fan/sign-up-to-rhys-lewis-mailer"
+            target="_blank"
+            className={copy.big}
+          >
+            {" "}
+            <em className={copy.link}>To get exclusive mailing list access</em>
+          </a>
+        </Copy>
+        <Copy x={80} y={202} width={34} mobile={{ x: 8, y: 168, width: 84 }}>
+          <a
+            href="https://rhyslewis.os.fan/sign-up-to-rhys-lewis-mailer"
+            target="_blank"
+            className={copy.big}
+          >
+            <em> Sign Up</em>
+          </a>
         </Copy>
       </section>
 
