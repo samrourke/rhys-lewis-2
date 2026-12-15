@@ -1,0 +1,243 @@
+/*
+ * Shared look with the tour stubs: textured paper, blue ink, soft shadow.
+ */
+.sleeve,
+.book {
+  --ink: #375e88;
+  --paper: #f6f1e7;
+  --shadow: drop-shadow(0 1px 1px rgb(45 36 28 / 0.25))
+    drop-shadow(0 10px 18px rgb(45 36 28 / 0.14));
+}
+
+/* ── Spotify sleeve ───────────────────────────────────────── */
+.sleeve {
+  position: relative;
+  margin: 0;
+  padding: 1rem 1rem 0.75rem;
+  color: var(--ink);
+  background: var(--paper) url("/texture-1200-0.png") center / 600px;
+  background-blend-mode: multiply;
+  filter: var(--shadow);
+  transform: rotate(1deg);
+
+  width:800px;
+}
+
+
+/* A strip of masking tape holding the card in */
+.tape {
+  position: absolute;
+  top: -0.9rem;
+  left: 50%;
+  width: 8rem;
+  height: 1.8rem;
+  translate: -50% 0;
+  rotate: -3deg;
+  background: rgba(227, 214, 183, 0.739);
+  
+  box-shadow: 0 1px 2px rgb(45 36 28 / 0.15);
+}
+
+.spotify {
+  display: block;
+  border: 0;
+  border-radius: 12px;
+}
+
+.caption {
+  margin-top: 0.6rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 300;
+  text-align: center;
+}
+
+/* ── Video book ───────────────────────────────────────────── */
+.book {
+  color: var(--ink);
+}
+
+/* The big print: white border with a deeper bottom, like a photo print */
+.feature {
+  margin: 0;
+  padding: 0.9rem 0.9rem 0;
+  background: var(--paper) url("/texture-1200-0.png") center / 600px;
+  background-blend-mode: multiply;
+  filter: var(--shadow);
+  transform: rotate(-0.6deg);
+}
+
+.screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #1d1915;
+}
+
+.screen iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  background: none;
+}
+
+.play img {
+  object-fit: cover;
+  transition: transform 0.6s var(--ease), filter 0.6s var(--ease);
+  filter: sepia(0.15) saturate(0.9);
+}
+
+.play:hover img {
+  transform: scale(1.03);
+  filter: none;
+}
+
+.playIcon {
+  position: relative;
+  width: 4.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgb(246 241 231 / 0.92);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.25);
+  transition: transform 0.3s var(--ease);
+}
+
+/* Triangle */
+.playIcon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  translate: 12% 0;
+  width: 1.4rem;
+  height: 1.6rem;
+  background: var(--ink);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.play:hover .playIcon {
+  transform: scale(1.08);
+}
+
+.play:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: -3px;
+}
+
+.featureCaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.9rem 0.25rem 1.2rem;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h5);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.note,
+.printTitle {
+  font-size: var(--fs-small);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* The row of small prints. Fills the width if they fit, scrolls if not. */
+.strip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(9rem, 1fr);
+  gap: 1rem;
+  margin: 1.75rem 0 0;
+  padding: 0.75rem 0.25rem 1rem;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+
+.strip li {
+  scroll-snap-align: start;
+}
+
+.print {
+  --tilt: -1.5deg;
+
+  display: block;
+  width: 100%;
+  padding: 0.45rem 0.45rem 0.6rem;
+  border: 0;
+  cursor: pointer;
+  color: var(--ink);
+  text-align: left;
+  background: var(--paper) url("/texture-1200-0.png") center / 600px;
+  background-blend-mode: multiply;
+  box-shadow: 0 1px 2px rgb(45 36 28 / 0.3), 0 6px 12px rgb(45 36 28 / 0.14);
+  transform: rotate(var(--tilt));
+  transition: transform 0.35s var(--ease), opacity 0.35s var(--ease);
+  opacity: 0.75;
+}
+
+.strip li:nth-child(even) .print {
+  --tilt: 1.2deg;
+}
+
+.strip li:nth-child(3n) .print {
+  --tilt: -0.5deg;
+}
+
+.print:hover,
+.print[aria-pressed="true"] {
+  opacity: 1;
+  transform: rotate(0deg) translateY(-4px);
+}
+
+.print:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.printImage {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.printImage img {
+  object-fit: cover;
+}
+
+.printTitle {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.7rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .print,
+  .play img,
+  .playIcon {
+    transition: none;
+  }
+}

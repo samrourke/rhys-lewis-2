@@ -9,7 +9,10 @@ const nextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     // Allow external images, e.g. { protocol: "https", hostname: "cdn.sanity.io" }
-    remotePatterns: [],
+    remotePatterns: [
+      // YouTube thumbnails for the Music chapter's video book
+      { protocol: "https", hostname: "i.ytimg.com" },
+    ],
   },
 };
 

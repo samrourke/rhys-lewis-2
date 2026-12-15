@@ -9,9 +9,7 @@
   /* Colours — override per project */
   --background: #ECE6D9;
   --foreground: #39322C;
-  --accent:     #C79A80;
-  --moss:       #6F7D5F;
-  --tide:       #6F9791;
+--text: #375e88;
 
   /* Typography */
   --font-sans:    var(--font-body), Arial, Helvetica, sans-serif;
@@ -64,7 +62,7 @@ html {
 body {
   min-height: 100dvh;
   background:  var(--background);
-  color:       #375e88;
+  color:      var(--text);
   font-family: var(--font-sans);
   font-size:   var(--fs-body);
   line-height: 1.6;

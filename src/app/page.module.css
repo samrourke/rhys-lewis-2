@@ -15,12 +15,18 @@
 }
 
 .scene {
-  --scene-h: 300;
+  --scene-h: 250;
   --y-scale: 1.5;
 
   position: relative;
   height: calc(var(--scene-h) * var(--y-scale) * 1vh);
   overflow: clip; /* hide parallax overshoot without breaking sticky/scroll */
+
+}
+
+.centeredImg{
+  margin: 0 auto;
+ width:90vw;
 
 }
 
