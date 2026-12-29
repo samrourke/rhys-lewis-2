@@ -6,11 +6,11 @@
  */
 
 .anchor {
-  /* --y-scale is set by the scene, so mobile can stretch the layout */
+  /* --y-scale and --y-unit are set by the scene (see page.module.css) */
   --width: calc(var(--w) * 1vw);
 
   position: absolute;
-  top: calc(var(--y) * var(--y-scale, 1) * 1vh);
+  top: calc(var(--y) * var(--y-scale, 1) * var(--y-unit, 1vh));
   /* Never let a print hang off the right edge */
   left: min(calc(var(--x) * 1%), calc(100% - var(--width) - 2vw));
   width: var(--width);
@@ -73,7 +73,7 @@
 @media (max-width: 760px) {
   .anchor {
     --width: var(--mw, min(calc(var(--w) * 1.8vw), 84vw));
-    top: var(--my, calc(var(--y) * var(--y-scale, 1) * 1vh));
+    top: var(--my, calc(var(--y) * var(--y-scale, 1) * var(--y-unit, 1vh)));
     left: min(var(--mx, calc(var(--x) * 0.7%)), calc(100% - var(--width) - 4vw));
   }
 }

@@ -2,7 +2,7 @@
   position: relative;
   z-index: 3; /* above far prints and copy, below close prints */
   width: calc(var(--w) * 1vw);
-  margin-top: calc(var(--y) * 1vh);
+  margin-top: calc(var(--y) * var(--y-unit, 1vh));
   margin-left: calc(var(--x) * 1%);
 }
 

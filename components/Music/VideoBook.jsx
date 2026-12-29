@@ -4,7 +4,8 @@ import { useState } from "react";
 import Image from "next/image";
 import styles from "./Music.module.css";
 
-const thumbFor = (v) => v.thumb ?? `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
+const thumbFor = (v) =>
+  v.thumb ?? `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
 
 /**
  * A photo-book take on a YouTube carousel: one big print you can play,
@@ -41,7 +42,12 @@ export default function VideoBook({ videos }) {
               onClick={() => setPlaying(true)}
               aria-label={`Play ${video.title}`}
             >
-              <Image src={thumbFor(video)} alt="" fill sizes="(max-width: 760px) 92vw, 60vw" />
+              <Image
+                src={thumbFor(video)}
+                alt=""
+                fill
+                sizes="(max-width: 760px) 92vw, 60vw"
+              />
               <span className={styles.playIcon} aria-hidden="true" />
             </button>
           )}
@@ -62,7 +68,7 @@ export default function VideoBook({ videos }) {
               aria-pressed={i === active}
             >
               <span className={styles.printImage}>
-                <Image src={thumbFor(v)} alt="" fill sizes="12rem" />
+                <Image src={v.preview} alt="" fill sizes="12rem" />
               </span>
               <span className={styles.printTitle}>{v.title}</span>
             </button>

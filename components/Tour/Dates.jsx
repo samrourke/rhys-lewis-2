@@ -1,0 +1,123 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { dummyDates } from "./dummyDates";
+import styles from "./Dates.module.css";
+import Button from "../Button/Button";
+
+const formatDate = (datetime) =>
+  new Date(datetime).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+
+export default function Dates({ artist, appId, fallbackUrl }) {
+  const dates = dummyDates;
+  const link = "https://rhyslewis.os.fan/sign-up-to-rhys-lewis-mailer";
+  const [events, setEvents] = useState([]);
+  const [status, setStatus] = useState("loading"); // loading | ready | error
+
+  //   useEffect(() => {
+  //     let active = true;
+  //     const controller = new AbortController();
+  //     const timeout = setTimeout(() => controller.abort(), 8000);
+
+  //     async function loadDates() {
+  //       setStatus("loading");
+  //       try {
+  //         const res = await fetch(
+  //           `https://rest.bandsintown.com/artists/${encodeURIComponent(artist)}/events/?app_id=${encodeURIComponent(appId)}`,
+  //           { signal: controller.signal },
+  //         );
+  //         if (!res.ok) throw new Error(`Bandsintown returned ${res.status}`);
+
+  //         const data = await res.json();
+  //         if (!Array.isArray(data)) throw new Error("Unexpected response");
+
+  //         if (active) {
+  //           setEvents(data);
+  //           setStatus("ready");
+  //         }
+  //       } catch (err) {
+  //         if (active) {
+  //           console.error("Could not load tour dates:", err);
+  //           setStatus("error");
+  //         }
+  //       } finally {
+  //         clearTimeout(timeout);
+  //       }
+  //     }
+
+  //     loadDates();
+
+  //     return () => {
+  //       active = false;
+  //       clearTimeout(timeout);
+  //       controller.abort();
+  //     };
+  //   }, [artist, appId]);
+
+  //   if (status === "loading") return <p>Loading dates…</p>;
+
+  //   if (status === "error") {
+  //     return (
+  //       <p>
+  //         Couldn't load dates right now.{" "}
+  //         {fallbackUrl && <a href={fallbackUrl}>See them on Bandsintown</a>}
+  //       </p>
+  //     );
+  //   }
+
+  if (dates.length === 0) {
+    return (
+      <div className={styles.noTourDiv}>
+        <h3>New Dates Announced Soon</h3>
+        <Button link={link} text="Notify Me" />
+      </div>
+    );
+  }
+
+  return (
+    <table className={styles.dates}>
+      <thead>
+        <tr>
+          <th scope="col">Date</th>
+          <th scope="col">Venue</th>
+          <th scope="col">Location</th>
+          <th scope="col">Tickets</th>
+        </tr>
+      </thead>
+      <tbody>
+        {dates.map((event) => {
+          const ticketUrl = event.offers?.[0]?.url;
+          const location = [event.venue?.city, event.venue?.country]
+            .filter(Boolean)
+            .join(", ");
+
+          return (
+            <tr key={event.id}>
+              <td>
+                <time dateTime={event.datetime}>
+                  {formatDate(event.datetime)}
+                </time>
+              </td>
+              <td>{event.venue?.name}</td>
+              <td>{location}</td>
+              <td>
+                {ticketUrl ? (
+                  // <a href={ticketUrl} target="_blank" rel="noopener noreferrer">
+                  //   Tickets
+                  // </a>
+                  <Button text="Tickets" size="sm" link={ticketUrl} />
+                ) : (
+                  "–"
+                )}
+              </td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  );
+}

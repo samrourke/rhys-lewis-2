@@ -1,38 +1,65 @@
 /*
- * The scene is one tall canvas. Photos are absolutely positioned inside it
- * (top in vh, left in %), so the layout can overlap like a scrapbook.
- * --scene-h is the total height in vh; --y-scale stretches every photo's
- * top position. Phones are tall and narrow, so the layout is squashed
- * vertically there to keep prints overlapping.
+ * The scene is one tall canvas. Photos and copy are absolutely positioned
+ * inside it, so the layout can overlap like a scrapbook.
+ *
+ * On desktop everything, including vertical positions, is measured in vw.
+ * Prints are sized in vw too, so the composition scales as one piece and the
+ * overlaps survive any window shape. Phones use vh via each `mobile` prop.
  */
- .hero{
-  padding-top: 6rem;
-   margin-bottom:-4rem;
-  
- }
-.hero > img{
- margin-bottom: 1rem;
-}
-
 .scene {
-  --scene-h: 250;
-  --y-scale: 1.5;
+  --y-unit: 1vw;
 
   position: relative;
-  height: calc(var(--scene-h) * var(--y-scale) * 1vh);
-  overflow: clip; /* hide parallax overshoot without breaking sticky/scroll */
-
+  height: 157vw;
+  overflow-x: clip; /* hide parallax overshoot without breaking sticky/scroll */
 }
 
-.centeredImg{
-  margin: 0 auto;
- width:90vw;
+.logo {
+  margin: 0;
+}
 
+/* ── Album lockup ─────────────────────────────────────────── */
+.lockupLine {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 3.2vw, 4rem);
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+/* ── Socials + sign up (inside the lockup) ──────────────────────────────────── */
+.streaming {
+  margin-top: 1.25rem;
+}
+
+.signUp {
+  display: inline-block; /* only the words are clickable, not the full width */
+  margin-top: 4rem;
+  transition: color var(--duration) var(--ease);
+}
+
+.signUp:hover {
+  color: var(--accent);
+}
+
+.signUpWords {
+  position: relative; /* the underline hangs off the bottom of the words */
+  display: inline-block;
+  padding-bottom: 0.12em;
+}
+
+.signUpNote {
+  display: block;
+  margin-top: clamp(1.6rem, 2.6vw, 2.8rem); /* clears the underline */
+  font-size: var(--fs-body);
+  line-height: 1.4;
 }
 
 @media (max-width: 760px) {
   .scene {
-    --y-scale: 0.62; /* only used by items without a `mobile` position */
-    height: 205vh;
+    --y-unit: 1vh;
+    height: 200vh;
   }
 }

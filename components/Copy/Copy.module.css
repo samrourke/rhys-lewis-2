@@ -3,7 +3,7 @@
   --width: calc(var(--w) * 1vw);
 
   position: absolute;
-  top: calc(var(--y) * var(--y-scale, 1) * 1vh);
+  top: calc(var(--y) * var(--y-scale, 1) * var(--y-unit, 1vh));
   left: min(calc(var(--x) * 1%), calc(100% - var(--width) - 2vw));
   width: var(--width);
   color: #375e88;
@@ -11,6 +11,8 @@
 
 .parallax {
   will-change: transform;
+
+  
 }
 
 /* ── Text styles ─────────────────────────────────────────── */
@@ -67,7 +69,7 @@
 @media (max-width: 760px) {
   .anchor {
     --width: var(--mw, min(calc(var(--w) * 1.6vw), 90vw));
-    top: var(--my, calc(var(--y) * var(--y-scale, 1) * 1vh));
+    top: var(--my, calc(var(--y) * var(--y-scale, 1) * var(--y-unit, 1vh)));
     left: min(var(--mx, calc(var(--x) * 0.7%)), calc(100% - var(--width) - 4vw));
   }
 }

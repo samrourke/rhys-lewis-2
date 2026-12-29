@@ -3,7 +3,7 @@ import Panel from "@/components/Panel/Panel";
 import Photo from "@/components/Photo/photo";
 import Copy from "@/components/Copy/Copy";
 import copy from "@/components/Copy/Copy.module.css";
-import TourDates from "./TourDates";
+import Dates from "./Dates";
 import { artist, tourDates } from "@/src/data/tour";
 
 const PORTRAIT = 1591 / 2400;
@@ -14,36 +14,36 @@ const PORTRAIT = 1591 / 2400;
  * (clicks pass straight through them).
  */
 const PHOTOS = [
-  {
-    image: "/photos/fire.jpg",
-    alt: "",
-    ratio: 2400 / 1594,
-    depth: "far",
-    x: 64,
-    y: 4,
-    width: 30,
-    rotate: 1.5,
-    mobile: { x: 46, y: 3, width: 50 },
-  },
   // {
-  //   image: "/photos/arms.jpg",
+  //   image: "/photos/fire.jpg",
+  //   alt: "",
+  //   ratio: 2400 / 1594,
+  //   depth: "far",
+  //   x: 64,
+  //   y: 4,
+  //   width: 30,
+  //   rotate: 1.5,
+  //   mobile: { x: 46, y: 3, width: 50 },
+  // },
+  // {
+  //   image: "/photos/flowers.jpg",
   //   alt: "",
   //   ratio: PORTRAIT,
-  //   depth: "close",
+  //   depth: "far",
   //   x: 9,
-  //   y: 38,
+  //   y: 100,
   //   width: 19,
-  //   rotate: -3,
+  //   rotate: 1,
   //   mobile: { x: 58, y: 116, width: 38 },
   // },
   {
-    image: "/photos/hug.jpg",
+    image: "/photos/rhysLive.jpeg",
     alt: "",
     ratio: PORTRAIT,
     depth: "far",
-    x: 76,
-    y: 52,
-    width: 17,
+    x: 65,
+    y: 22,
+    width: 20,
     rotate: 2,
     mobile: { x: 6, y: 120, width: 40 },
   },
@@ -51,9 +51,9 @@ const PHOTOS = [
     image: "/photos/vinyl.jpg",
     alt: "",
     ratio: 2400 / 1611,
-    depth: "close",
+    depth: "middle",
     x: 66,
-    y: 96,
+    y: 106,
     width: 24,
     rotate: -2,
     mobile: { x: 30, y: 150, width: 56 },
@@ -78,8 +78,8 @@ export default function TourChapter({ headingLevel = 2 }) {
         <Heading className={copy.huge}>Live</Heading>
       </Copy>
 
-      <Panel x={30} y={30} width={44} mobile={{ y: 26 }}>
-        {/* <TourDates artist={artist} dates={tourDates} /> */}
+      <Panel x={10} y={40} width={44} mobile={{ y: 26 }}>
+        <Dates />
       </Panel>
     </Chapter>
   );

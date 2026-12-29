@@ -8,29 +8,32 @@ gsap.registerPlugin(ScrollTrigger);
 /*
  * Shared depth layers for everything in the scrapbook scene.
  *
- * speed: how far it drifts while crossing the screen, as a fraction of the
- *        viewport height. Positive lags behind the page (feels far away),
- *        negative rushes past it (feels close).
+ * speed: how far it drifts per pixel scrolled. Positive lags behind the page
+ *        (feels far away), negative rushes past it (feels close). Everything
+ *        on a layer moves at the same rate, so it holds together as one sheet.
  * z:     stacking order. Copy sits on "middle", so close prints slide over
  *        the words and far prints slide under them.
  */
 export const DEPTHS = {
-  far: { speed: 0.35, z: 1 },
+  far: { speed: 0.25, z: 1 },
   middle: { speed: 0.12, z: 2 },
   // z 3 is the still "page" layer (see components/Panel) for things you click
-  close: { speed: -0.2, z: 4 },
+  close: { speed: -0.15, z: 4 },
 };
 
 // Drift `target` through its layout position while `trigger` crosses the screen.
+// The distance includes the trigger's own height: without it, tall and short
+// things on the same layer move at different speeds and slide apart.
 // Call inside useGSAP so it's cleaned up automatically.
 export function addParallax(target, trigger, depth) {
   const { speed } = DEPTHS[depth];
+  const travel = () => speed * (window.innerHeight + trigger.offsetHeight);
 
   gsap.fromTo(
     target,
-    { y: () => (-speed * window.innerHeight) / 2 },
+    { y: () => -travel() / 2 },
     {
-      y: () => (speed * window.innerHeight) / 2,
+      y: () => travel() / 2,
       ease: "none",
       scrollTrigger: {
         trigger,

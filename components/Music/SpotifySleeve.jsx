@@ -19,7 +19,6 @@ export default function SpotifySleeve({ url, title }) {
         src={toEmbed(url)}
         title={title}
         width="100%"
-        height="452"
         loading="lazy"
         allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
       />

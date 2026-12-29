@@ -1,13 +1,22 @@
 .chapter {
   position: relative;
   display: flow-root; /* stops a Panel's top margin leaking out of the chapter */
-  min-height: calc(var(--h) * 1vh);
+  min-height: calc(var(--h) * var(--y-unit, 1vh));
   padding-bottom: 12vh;
-  overflow: clip; /* hide parallax overshoot */
+  overflow-x: clip; /* hide parallax overshoot */
   scroll-margin-top: 4rem; /* so /#tour doesn't land under the nav */
 }
 
+/* Read by Photo, Copy and Panel for their vertical positions */
+.scaled {
+  --y-unit: 1vw;
+}
+
 @media (max-width: 760px) {
+  .scaled {
+    --y-unit: 1vh;
+  }
+
   .chapter {
     min-height: calc(var(--mh) * 1vh);
   }

@@ -26,8 +26,11 @@ export default function SmoothScroll({ children }) {
     if (disabled || prefersReducedMotion) return undefined;
 
     const lenis = new Lenis({
-      duration: 1.4,
+      duration: 2.0,
+      easing: (t) => 1 - Math.pow(1 - t, 3), // easeOutCubic
+      wheelMultiplier: 0.8,
       smoothWheel: true,
+      autoRaf: true,
     });
 
     lenisRef.current = lenis;

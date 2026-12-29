@@ -14,9 +14,39 @@ export const spotify = {
 };
 
 export const videos = [
-  { id: "VIDEO_ID_1", title: "Forever Changed", note: "Official video", thumb: "/photos/piano.jpg" },
-  { id: "VIDEO_ID_2", title: "Song title two", note: "Live at …", thumb: "/photos/hero.jpg" },
-  { id: "VIDEO_ID_3", title: "Song title three", note: "Lyric video", thumb: "/photos/fire.jpg" },
-  { id: "VIDEO_ID_4", title: "Song title four", note: "Acoustic", thumb: "/photos/vinyl.jpg" },
-  { id: "VIDEO_ID_5", title: "Song title five", note: "Behind the album", thumb: "/photos/hug.jpg" },
+  {
+    id: "4GfygpJdJTI",
+    title: "Goodbye Forever",
+    note: "Official",
+    thumb: "/photos/goodbye_thumb.jpg",
+    preview: "/photos/goodbye_thumb-500.jpg",
+  },
+  {
+    id: "GTP1HkobD8s",
+    title: "Stranger",
+    note: "Official",
+    thumb: "/photos/stranger_thumb.jpg",
+    preview: "/photos/stranger_thumb-500.jpg",
+  },
+  {
+    id: "alFm-5Nz2qY",
+    title: "So Long Ago",
+    note: "Official",
+    thumb: "/photos/soLong_thumb.jpg",
+    preview: "/photos/soLong_thumb-500.jpg",
+  },
+  {
+    id: "ltLRZ_TDsqY",
+    title: "I Forget Where We Were",
+    note: "Acoustic Cover",
+    thumb: "/photos/iForget_thumb.jpg",
+    preview: "/photos/iForget_thumb-500.jpg",
+  },
+  {
+    id: "mLZJ42Dp8F0",
+    title: "Love In A Modern Age",
+    note: "Live Session",
+    thumb: "/photos/loveInAModernAge_thumb.jpg",
+    preview: "/photos/loveInAModernAge_thumb-500.jpg",
+  },
 ];

@@ -55,22 +55,26 @@ export default function Photo({
       // 1. Develop: on load for the first screen, otherwise tied to scroll
       const develop =
         reveal === "load"
-          ? gsap.timeline({ delay: 0.4 })
+          ? gsap.timeline({ delay: 0.2 })
           : gsap.timeline({
               scrollTrigger: {
                 trigger: anchorRef.current,
                 start: "top 90%",
-                end: "center 40%",
+                end: "center 60%",
                 scrub: 1,
               },
             });
+
+      // The portrait develops from the middle out, so the face comes first
+      const order =
+        reveal === "load" ? { from: "center", grid: [4, 4] } : { from: "random" };
 
       develop
         .to(blots, {
           scale: () => gsap.utils.random(2.6, 3.4),
           duration: () => gsap.utils.random(2.2, 3.2),
           ease: "sine.inOut",
-          stagger: { each: 0.12, from: "random" },
+          stagger: { each: 0.12, ...order },
         })
         .to(
           blots,
@@ -78,7 +82,7 @@ export default function Photo({
             opacity: 1,
             duration: () => gsap.utils.random(1.4, 2),
             ease: "power1.in",
-            stagger: { each: 0.2, from: "random" },
+            stagger: { each: 0.2, ...order },
           },
           0,
         );

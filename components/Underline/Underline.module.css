@@ -1,0 +1,15 @@
+.underline {
+  /* Out of flow, so it follows the width of the words and not vice versa */
+  position: absolute;
+  left: 0;
+  bottom: -20%;
+  width: 104%;
+  aspect-ratio: 800 / 56; /* the size of underline.png */
+  transform: rotate(-2deg);
+  pointer-events: none;
+
+  /* The PNG is a stencil; the colour comes from the text */
+  background: currentColor;
+  -webkit-mask: url("/underline.png") center / 100% 100% no-repeat;
+  mask: url("/underline.png") center / 100% 100% no-repeat;
+}

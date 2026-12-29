@@ -18,11 +18,9 @@
   background: var(--paper) url("/texture-1200-0.png") center / 600px;
   background-blend-mode: multiply;
   filter: var(--shadow);
-  transform: rotate(1deg);
 
-  width:800px;
+  transform: rotate(0deg); /* as wide as its Panel: set the width there */
 }
-
 
 /* A strip of masking tape holding the card in */
 .tape {
@@ -40,6 +38,7 @@
 
 .spotify {
   display: block;
+  height: clamp(352px, 31vw, 560px); /* 352 is Spotify's own compact size */
   border: 0;
   border-radius: 12px;
 }
@@ -64,7 +63,7 @@
   background: var(--paper) url("/texture-1200-0.png") center / 600px;
   background-blend-mode: multiply;
   filter: var(--shadow);
-  transform: rotate(-0.6deg);
+  transform: rotate(0deg);
 }
 
 .screen {
@@ -86,8 +85,8 @@
   position: absolute;
   inset: 0;
   display: grid;
-  place-items: center;
-  padding: 0;
+  place-items: end; /* in the corner, clear of titles in the artwork */
+  padding: clamp(0.75rem, 1.6vw, 1.5rem);
   border: 0;
   cursor: pointer;
   background: none;
@@ -106,7 +105,7 @@
 
 .playIcon {
   position: relative;
-  width: 4.5rem;
+  width: clamp(3.25rem, 5vw, 5rem);
   aspect-ratio: 1;
   border-radius: 50%;
   background: rgb(246 241 231 / 0.92);
@@ -163,7 +162,7 @@
 .strip {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: minmax(9rem, 1fr);
+  grid-auto-columns: minmax(6rem, 1fr); /* five fit from small laptops up */
   gap: 1rem;
   margin: 1.75rem 0 0;
   padding: 0.75rem 0.25rem 1rem;
@@ -174,13 +173,16 @@
 }
 
 .strip li {
+  display: grid; /* every print as tall as the tallest */
   scroll-snap-align: start;
 }
 
 .print {
   --tilt: -1.5deg;
 
-  display: block;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
   width: 100%;
   padding: 0.45rem 0.45rem 0.6rem;
   border: 0;
@@ -217,7 +219,7 @@
 .printImage {
   position: relative;
   display: block;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 9; /* same as the thumbnails, so nothing is cropped */
   overflow: hidden;
 }
 
@@ -228,10 +230,16 @@
 .printTitle {
   display: block;
   margin-top: 0.5rem;
-  font-size: 0.7rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font-size: 0.8rem;
+  letter-spacing: 0;
+  line-height: 1.3;
+  text-transform: none;
+}
+
+@media (max-width: 760px) {
+  .strip {
+    grid-auto-columns: minmax(9rem, 1fr);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
