@@ -65,7 +65,13 @@ export default function Photo({
   const anchorRef = useRef(null);
   const parallaxRef = useRef(null);
   const photoRef = useRef(null);
+  const heroDone = useRef(false);
   const { z, speed } = DEPTHS[depth];
+
+  // The blots are drawn on a canvas of fixed size (the print's size on a 1440px
+  // screen) that the browser stretches to fit. GSAP's pixel values are in these
+  // units, so they stay right at any window size and never need recalculating.
+  const canvas = { width: width * 14.4, height: (width * 14.4) / ratio };
 
   const onLoad = reveal === "load";
   const src = optimised(image, width, ratio);
@@ -128,74 +134,81 @@ export default function Photo({
   useGSAP(
     () => {
       // Desktop only. Phones and reduced motion are handled by the CSS.
-      gsap.matchMedia().add(
-        "(min-width: 761px) and (prefers-reduced-motion: no-preference)",
-        () => {
-          const blots = gsap.utils.toArray("[data-blot]");
-          const photo = photoRef.current;
-          let active = true;
+      gsap
+        .matchMedia()
+        .add(
+          "(min-width: 761px) and (prefers-reduced-motion: no-preference)",
+          () => {
+            const blots = gsap.utils.toArray("[data-blot]");
+            const photo = photoRef.current;
+            let active = true;
 
-          // Start every blot as a small, invisible seed, scattered a little
-          gsap.set(blots, {
-            x: () => gsap.utils.random(-40, 40),
-            y: () => gsap.utils.random(-40, 40),
-            rotation: () => gsap.utils.random(0, 360),
-            scale: 0.3,
-            opacity: 0,
-            transformOrigin: "50% 50%",
-          });
+            // Start every blot as a small, invisible seed, scattered a little
+            gsap.set(blots, {
+              x: () => gsap.utils.random(-40, 40),
+              y: () => gsap.utils.random(-40, 40),
+              rotation: () => gsap.utils.random(0, 360),
+              scale: 0.3,
+              opacity: 0,
+              transformOrigin: "50% 50%",
+            });
 
-          // 1. Develop: on load for the first screen, otherwise tied to scroll
-          const develop = onLoad
-            ? gsap.timeline({ delay: 0.4, paused: true })
-            : gsap.timeline({
-                scrollTrigger: {
-                  trigger: anchorRef.current,
-                  start: "top 70%",
-                  end: "center 15%",
-                  scrub: 1,
+            // 1. Develop: on load for the first screen, otherwise tied to scroll
+            const develop = onLoad
+              ? gsap.timeline({ delay: 0.4, paused: true })
+              : gsap.timeline({
+                  scrollTrigger: {
+                    trigger: anchorRef.current,
+                    start: "top 70%",
+                    end: "center 15%",
+                    scrub: 1,
+                  },
+                });
+
+            // The portrait develops from the middle out, so the face comes first
+            const order = onLoad
+              ? { from: "center", grid: [4, 4] }
+              : { from: "random" };
+
+            develop
+              .to(blots, {
+                scale: () => gsap.utils.random(2.6, 3.4),
+                duration: () => gsap.utils.random(2.2, 3.2),
+                ease: "sine.inOut",
+                stagger: { each: 0.12, ...order },
+              })
+              .to(
+                blots,
+                {
+                  opacity: 1,
+                  duration: () => gsap.utils.random(1.4, 2),
+                  ease: "power1.in",
+                  stagger: { each: 0.2, ...order },
                 },
-              });
+                0,
+              );
 
-          // The portrait develops from the middle out, so the face comes first
-          const order = onLoad
-            ? { from: "center", grid: [4, 4] }
-            : { from: "random" };
+            // Swap to a plain image when finished, and back if you scroll up again
+            develop.eventCallback("onUpdate", () => {
+              const done = develop.progress() === 1;
+              photo.toggleAttribute("data-developed", done);
+              if (onLoad && done) heroDone.current = true;
+            });
 
-          develop
-            .to(blots, {
-              scale: () => gsap.utils.random(2.6, 3.4),
-              duration: () => gsap.utils.random(2.2, 3.2),
-              ease: "sine.inOut",
-              stagger: { each: 0.12, ...order },
-            })
-            .to(
-              blots,
-              {
-                opacity: 1,
-                duration: () => gsap.utils.random(1.4, 2),
-                ease: "power1.in",
-                stagger: { each: 0.2, ...order },
-              },
-              0,
-            );
+            // The opening only plays once, even if you resize to phone and back
+            if (heroDone.current) develop.progress(1);
+            else if (onLoad)
+              whenHeroReady().then(() => active && develop.play());
 
-          // Swap to a plain image when finished, and back if you scroll up again
-          develop.eventCallback("onUpdate", () => {
-            photo.toggleAttribute("data-developed", develop.progress() === 1);
-          });
+            // 2. Parallax: drift through the photo's layout position
+            addParallax(parallaxRef.current, anchorRef.current, depth);
 
-          if (onLoad) whenHeroReady().then(() => active && develop.play());
-
-          // 2. Parallax: drift through the photo's layout position
-          addParallax(parallaxRef.current, anchorRef.current, depth);
-
-          return () => {
-            active = false;
-            photo.removeAttribute("data-developed");
-          };
-        },
-      );
+            return () => {
+              active = false;
+              photo.removeAttribute("data-developed");
+            };
+          },
+        );
     },
     { scope: anchorRef },
   );
@@ -243,6 +256,8 @@ export default function Photo({
           <svg
             ref={photoRef}
             className={styles.photo}
+            viewBox={`0 0 ${canvas.width} ${canvas.height}`}
+            preserveAspectRatio="none"
             role="img"
             aria-label={alt}
             data-ready={ready}

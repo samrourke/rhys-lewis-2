@@ -27,9 +27,9 @@ export default function Underline() {
           ease: "none",
           scrollTrigger: {
             trigger: ref.current,
-            start: "top 80%",
-            end: "top 50%",
-            scrub: false,
+            start: "top 75%",
+            end: "top 48%",
+            scrub: 1,
           },
         },
       );
