@@ -83,10 +83,17 @@
   color: var(--accent);
 }
 
+/* Phones: one column, in the page flow (see src/lib/placement.js) */
 @media (max-width: 760px) {
   .anchor {
-    --width: var(--mw, min(calc(var(--w) * 1.6vw), 90vw));
-    --top: var(--my, calc(var(--y) * var(--y-scale, 1) * var(--y-unit, 1vh)));
-    left: min(var(--mx, calc(var(--x) * 0.7%)), calc(100% - var(--width) - 4vw));
+    position: relative;
+    top: auto;
+    left: auto;
+    width: var(--mw, 90vw);
+    margin: var(--my, 12vw) auto 0;
+  }
+
+  .parallax {
+    transform: none;
   }
 }

@@ -4,7 +4,7 @@
  *
  * On desktop everything, including vertical positions, is measured in vw.
  * Prints are sized in vw too, so the composition scales as one piece and the
- * overlaps survive any window shape. Phones use vh via each `mobile` prop.
+ * overlaps survive any window shape. Phones drop all that for a plain column.
  */
 .scene {
   --y-unit: 1vw;
@@ -16,6 +16,10 @@
 
 .logo {
   margin: 0;
+}
+
+.albumStacked {
+  display: none;
 }
 
 /* ── Album lockup ─────────────────────────────────────────── */
@@ -61,7 +65,42 @@
 
 @media (max-width: 760px) {
   .scene {
-    --y-unit: 1vh;
-    height: 200vh;
+    display: flow-root;
+    height: auto;
+  }
+
+  /* The artwork is mostly empty either side of the name, so let it overhang */
+  .logo img {
+    width: 190vw;
+    max-width: none;
+    margin-left: -50vw;
+  }
+
+  .albumWide {
+    display: none;
+  }
+
+  /* Each line is a window onto one half of the wide lettering */
+  .albumStacked {
+    display: grid;
+    gap: 4vw;
+    margin: 4vw 0 4.5vw;
+  }
+
+  .albumStacked span {
+    height: 7.8vw;
+    background: currentColor;
+    -webkit-mask: url("/album-title-stencil.webp") -0.2vw -4.3vw / 195vw auto
+      no-repeat;
+    mask: url("/album-title-stencil.webp") -0.2vw -4.3vw / 195vw auto no-repeat;
+  }
+
+  .albumStacked span:last-child {
+    -webkit-mask-position-x: -102vw;
+    mask-position: -102vw -4.3vw;
+  }
+
+  .signUp {
+    margin-top: 3.25rem;
   }
 }

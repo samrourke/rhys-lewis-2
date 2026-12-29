@@ -34,7 +34,7 @@ const PHOTOS = [
     y: 5,
     width: 13,
     rotate: -1.5,
-    mobile: { x: 19, y: 4, width: 22 },
+    mobile: false,
   },
   {
     image: "/photos/dance.jpg",
@@ -45,7 +45,7 @@ const PHOTOS = [
     y: 33,
     width: 24,
     rotate: -2,
-    mobile: { x: 6, y: 90, width: 46 },
+    mobile: false,
   },
   // {
   //   image: "/photos/rhysProfileLeft.jpg",
@@ -66,18 +66,18 @@ const PHOTOS = [
  */
 export default function MusicChapter({ headingLevel = 2 }) {
   return (
-    <Chapter id="listen" label="Music" height={98} mobileHeight={100} scaled>
+    <Chapter id="listen" label="Music" height={98} scaled>
       {PHOTOS.map((p) => (
         <Photo key={p.image} {...p} />
       ))}
 
       <Title word="Music" level={headingLevel} />
 
-      <Panel x={36} y={26} width={48} mobile={{ y: 24 }}>
+      <Panel x={36} y={26} width={48} mobile={{ y: 13 }}>
         <SpotifySleeve {...spotify} />
       </Panel>
 
-      <Panel x={20} y={5} width={56} mobile={{ y: 24 }}>
+      <Panel x={20} y={5} width={56} mobile={{ y: 10 }}>
         <VideoBook videos={videos} />
       </Panel>
     </Chapter>

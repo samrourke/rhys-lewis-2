@@ -175,26 +175,65 @@
 }
 
 @media (max-width: 760px) {
+  .footer {
+    gap: 2.5rem;
+    margin-top: 22vw;
+    padding-top: 3.5rem;
+  }
+
   .top {
-    flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  /* Just the name, big enough to read; the album title is up the page */
+  .logo {
+    aspect-ratio: auto;
+    height: 14vw;
+    -webkit-mask-size: 190vw auto;
+    mask-size: 190vw auto;
+  }
+
+  .album {
+    display: none;
   }
 
   .nav ul {
-    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+  }
+
+  .nav a {
+    padding: 0.5rem 0;
+    font-size: min(1.7rem, 7vw);
   }
 
   .nav a:hover {
-    transform: translateX(6px);
+    transform: none;
   }
 
-  .socials {
-    justify-content: center;
+  /* All six on one row, down to the narrowest phones */
+  .footer .socials {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 0;
+    width: 100%;
+    max-width: 21rem;
   }
 
   .bottom {
-    flex-direction: column;
-    align-items: flex-start;
+    flex-wrap: nowrap;
+    gap: 1rem;
+    padding-top: 0.5rem;
+    letter-spacing: 0.12em;
+  }
+
+  .bottom p {
+    font-size: inherit;
+  }
+
+  .bottom a {
+    padding: 0.9rem 0;
   }
 }
 

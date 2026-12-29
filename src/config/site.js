@@ -28,7 +28,7 @@ export const site = {
   },
 
   // Browser UI colour on mobile — usually matches --background.
-  themeColor: "#fdf9ef",
+  themeColor: "#375e88",
 
   // Contact details — used in the footer and structured data.
   email: "",

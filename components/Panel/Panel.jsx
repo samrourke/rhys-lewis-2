@@ -10,7 +10,7 @@ import styles from "./Panel.module.css";
  * Close prints (z 4) can overlap its edges; far prints and copy sit below.
  *
  *  - x: left edge in %, y: gap above it in vh, width in vw
- *  - mobile: { y } to change the gap on phones (it's full width there)
+ *  - mobile: { y } to change the gap above in vw on phones (full width there)
  */
 export default function Panel({ x = 25, y = 20, width = 50, mobile, children }) {
   return (

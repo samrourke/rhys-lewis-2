@@ -9,6 +9,6 @@
 @media (max-width: 760px) {
   .panel {
     width: auto;
-    margin: var(--my, 20vh) 4vw 0;
+    margin: var(--my, 16vw) 4vw 0;
   }
 }

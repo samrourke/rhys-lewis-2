@@ -14,7 +14,8 @@ import Socials from "@/components/Socials/socials";
  *
  * x: left edge in % · y: top edge in vw · width: in vw · rotate: degrees
  * depth: far | middle | close (see DEPTHS in src/lib/depth.js)
- * mobile: { x, y, width } for phones (under 760px), where y is in vh
+ * mobile: { y, width } for phones (under 760px), which are one plain column:
+ *         y is the gap above, both in vw. mobile: false leaves it off phones
  *
  * Neighbouring prints deliberately overlap in height but sit on different
  * depths: as you scroll they slide past each other at different speeds,
@@ -22,19 +23,20 @@ import Socials from "@/components/Socials/socials";
  */
 const PORTRAIT = 1591 / 2400;
 
+const HERO = {
+  image: "/photos/hero.jpg",
+  alt: "Rhys Lewis",
+  ratio: 2400 / 1688,
+  depth: "middle",
+  x: 20,
+  y: 11,
+  width: 60,
+  rotate: 0,
+  reveal: "load",
+  mobile: { y: 5, width: 90 },
+};
+
 const PHOTOS = [
-  {
-    image: "/photos/hero.jpg",
-    alt: "Rhys Lewis",
-    ratio: 2400 / 1688,
-    depth: "middle",
-    x: 20,
-    y: 11,
-    width: 60,
-    rotate: 0,
-    reveal: "load",
-    mobile: { x: 8, y: 10 },
-  },
   // {
   //   image: "/photos/arms.jpg",
   //   alt: "A couple with their arms around each other",
@@ -55,7 +57,7 @@ const PHOTOS = [
     y: 71,
     width: 26,
     rotate: 0,
-    mobile: { x: 6, y: 95 },
+    mobile: false,
   },
   {
     image: "/photos/hug.jpg",
@@ -66,7 +68,7 @@ const PHOTOS = [
     y: 80,
     width: 22,
     rotate: 1.3,
-    mobile: { x: 10, y: 116 },
+    mobile: false,
   },
   {
     image: "/photos/pianoFramed.jpg",
@@ -77,7 +79,7 @@ const PHOTOS = [
     y: 115,
     width: 40,
     rotate: 1,
-    mobile: { x: 8, y: 156 },
+    mobile: { y: 24, width: 90 },
   },
   // {
   //   image: "/photos/vinyl.jpg",
@@ -107,7 +109,7 @@ export default function Home() {
           y={0}
           width={90}
           reveal="load"
-          mobile={{ x: 5, y: 0, width: 90 }}
+          mobile={{ y: 5, width: 90 }}
         >
           <h1 className={styles.logo}>
             <Image
@@ -115,15 +117,13 @@ export default function Home() {
               height={752}
               width={9000}
               alt="Rhys Lewis"
-              sizes="90vw"
+              sizes="(max-width: 760px) 190vw, 90vw"
               preload
             />
           </h1>
         </Copy>
 
-        {PHOTOS.map((p) => (
-          <Photo key={p.image} {...p} />
-        ))}
+        <Photo {...HERO} />
 
         {/* One lockup in one Copy, so it all shares a centre and can't drift apart */}
         <Copy
@@ -131,16 +131,26 @@ export default function Home() {
           y={62}
           width={90}
           align="center"
-          mobile={{ x: 5, y: 50, width: 90 }}
+          mobile={{ y: 9, width: 90 }}
         >
           <h2 className={styles.lockupLine}>The new album</h2>
           <Image
+            className={styles.albumWide}
             src="/album-title.png"
             height={752}
             width={9000}
             alt="Forever Changed"
             sizes="90vw"
           />
+          {/* Phones: the same lettering on two lines, twice the size */}
+          <div
+            className={styles.albumStacked}
+            role="img"
+            aria-label="Forever Changed"
+          >
+            <span />
+            <span />
+          </div>
           <p className={styles.lockupLine}>Out now</p>
 
           <Socials
@@ -164,6 +174,10 @@ export default function Home() {
             </span>
           </a>
         </Copy>
+
+        {PHOTOS.map((p) => (
+          <Photo key={p.image} {...p} />
+        ))}
       </section>
 
       <MusicChapter />

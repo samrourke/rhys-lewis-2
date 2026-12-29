@@ -26,6 +26,9 @@ export const DEPTHS = {
 // things on the same layer move at different speeds and slide apart.
 // Call inside useGSAP so it's cleaned up automatically.
 //
+// Desktop only: phones are a single still column (see placement.js), and touch
+// scrolling outruns JS, which makes parallax there look shaky.
+//
 // The CSS on .parallax (Photo and Copy) works out the same position for an
 // unscrolled page, so nothing jumps when this takes over. Change the maths in
 // one and you need to change the other.
@@ -33,19 +36,21 @@ export function addParallax(target, trigger, depth) {
   const { speed } = DEPTHS[depth];
   const travel = () => speed * (window.innerHeight + trigger.offsetHeight);
 
-  gsap.fromTo(
-    target,
-    { y: () => -travel() / 2 },
-    {
-      y: () => travel() / 2,
-      ease: "none",
-      scrollTrigger: {
-        trigger,
-        start: "top bottom",
-        end: "bottom top",
-        scrub: true,
-        invalidateOnRefresh: true,
+  gsap.matchMedia().add("(min-width: 761px)", () => {
+    gsap.fromTo(
+      target,
+      { y: () => -travel() / 2 },
+      {
+        y: () => travel() / 2,
+        ease: "none",
+        scrollTrigger: {
+          trigger,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: true,
+          invalidateOnRefresh: true,
+        },
       },
-    },
-  );
+    );
+  });
 }

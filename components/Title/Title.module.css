@@ -35,9 +35,11 @@
 
 @media (max-width: 760px) {
   .anchor {
-    top: var(--my);
-    left: var(--mx);
+    position: relative;
+    top: auto;
+    left: auto;
     width: var(--mw);
+    margin: var(--my) auto 0;
   }
 
   .title {

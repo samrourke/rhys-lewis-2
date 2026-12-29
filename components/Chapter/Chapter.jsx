@@ -6,8 +6,8 @@ import styles from "./Chapter.module.css";
  * normal page flow.
  *
  *  - id:           anchor for nav links, e.g. /#tour
- *  - height:       minimum height in vh on desktop (room for the photos)
- *  - mobileHeight: the same on phones
+ *  - height:       minimum height in vh on desktop (room for the photos);
+ *                  phones are as tall as what's in them
  *  - scaled:       measure height and every `y` in vw instead of vh on
  *                  desktop, so the layout keeps its shape in any window
  *
@@ -17,7 +17,6 @@ export default function Chapter({
   id,
   label,
   height = 150,
-  mobileHeight = 150,
   scaled = false,
   children,
 }) {
@@ -26,7 +25,7 @@ export default function Chapter({
       id={id}
       aria-label={label}
       className={`${styles.chapter} ${scaled ? styles.scaled : ""}`}
-      style={{ "--h": height, "--mh": mobileHeight }}
+      style={{ "--h": height }}
     >
       {children}
     </section>

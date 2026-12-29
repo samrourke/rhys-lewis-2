@@ -13,11 +13,13 @@
 }
 
 @media (max-width: 760px) {
-  .scaled {
-    --y-unit: 1vh;
+  .chapter {
+    min-height: 0;
+    padding: 26vw 0 0;
   }
 
-  .chapter {
-    min-height: calc(var(--mh) * 1vh);
+  /* On its own page (/music, /tour) there's nothing above to clear */
+  .chapter:first-child {
+    padding-top: 0;
   }
 }

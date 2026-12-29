@@ -8,8 +8,8 @@ import Button from "../Button/Button";
 const formatDate = (datetime) =>
   new Date(datetime).toLocaleDateString("en-GB", {
     day: "numeric",
-    month: "numeric",
-    year: "numeric",
+    month: "short",
+    year: "2-digit",
   });
 
 export default function Dates({ artist, appId, fallbackUrl }) {

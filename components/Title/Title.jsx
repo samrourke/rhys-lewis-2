@@ -28,7 +28,7 @@ export default function Title({
   x = 5,
   y = 7,
   width = 90,
-  mobile = { x: 5, y: 9, width: 90 },
+  mobile = { y: 0, width: 90 },
 }) {
   const anchorRef = useRef(null);
   const Heading = `h${level}`;

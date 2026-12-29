@@ -119,10 +119,24 @@
  * Uses the `mobile` prop's x / y / width when given, otherwise a scaled
  * version of desktop: prints roughly twice as wide so they stay readable.
  */
+/* ── Phones ─────────────────────────────────────────────────
+ * One column: prints sit in the page flow, centred and still. A hidden print
+ * never comes near the screen, so its image is never downloaded.
+ */
 @media (max-width: 760px) {
   .anchor {
-    --width: var(--mw, min(calc(var(--w) * 1.8vw), 84vw));
-    --top: var(--my, calc(var(--y) * var(--y-scale, 1) * var(--y-unit, 1vh)));
-    left: min(var(--mx, calc(var(--x) * 0.7%)), calc(100% - var(--width) - 4vw));
+    position: relative;
+    top: auto;
+    left: auto;
+    width: var(--mw, 90vw);
+    margin: var(--my, 16vw) auto 0;
+  }
+
+  .anchor[data-phone="off"] {
+    display: none;
+  }
+
+  .parallax {
+    transform: none;
   }
 }

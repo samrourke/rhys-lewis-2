@@ -114,21 +114,21 @@ export default function Photo({
       });
 
       // 1. Develop: on load for the first screen, otherwise tied to scroll
-      const develop =
-        onLoad
-          ? gsap.timeline({ delay: 0.4, paused: true })
-          : gsap.timeline({
-              scrollTrigger: {
-                trigger: anchorRef.current,
-                start: "top 90%",
-                end: "center 60%",
-                scrub: 1,
-              },
-            });
+      const develop = onLoad
+        ? gsap.timeline({ delay: 0.4, paused: true })
+        : gsap.timeline({
+            scrollTrigger: {
+              trigger: anchorRef.current,
+              start: "top 70%",
+              end: "center 15%",
+              scrub: 1,
+            },
+          });
 
       // The portrait develops from the middle out, so the face comes first
-      const order =
-        onLoad ? { from: "center", grid: [4, 4] } : { from: "random" };
+      const order = onLoad
+        ? { from: "center", grid: [4, 4] }
+        : { from: "random" };
 
       develop
         .to(blots, {
@@ -173,6 +173,7 @@ export default function Photo({
       ref={anchorRef}
       className={styles.anchor}
       data-depth={depth}
+      data-phone={mobile === false ? "off" : undefined}
       style={{
         ...placement({ x, y, width, mobile }),
         "--rot": `${rotate}deg`,

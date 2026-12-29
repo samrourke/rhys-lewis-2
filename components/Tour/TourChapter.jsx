@@ -45,7 +45,7 @@ const PHOTOS = [
     y: 23,
     width: 20,
     rotate: 2,
-    mobile: { x: 6, y: 120, width: 40 },
+    mobile: { y: 16, width: 62 },
   },
   {
     image: "/photos/vinyl.jpg",
@@ -56,7 +56,7 @@ const PHOTOS = [
     y: 62,
     width: 24,
     rotate: -2,
-    mobile: { x: 30, y: 150, width: 56 },
+    mobile: false,
   },
 ];
 
@@ -66,16 +66,17 @@ const PHOTOS = [
  */
 export default function TourChapter({ headingLevel = 2 }) {
   return (
-    <Chapter id="tour" label="Tour" height={82} mobileHeight={185} scaled>
+    <Chapter id="tour" label="Tour" height={82} scaled>
+      <Title word="Live" level={headingLevel} />
+
+      <Panel x={10} y={28} width={44} mobile={{ y: 13 }}>
+        <Dates />
+      </Panel>
+
+      {/* After the dates, so on phones the print closes the chapter */}
       {PHOTOS.map((p) => (
         <Photo key={p.image} {...p} />
       ))}
-
-      <Title word="Live" level={headingLevel} />
-
-      <Panel x={10} y={28} width={44} mobile={{ y: 24 }}>
-        <Dates />
-      </Panel>
     </Chapter>
   );
 }

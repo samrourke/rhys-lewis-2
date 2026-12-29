@@ -29,7 +29,7 @@ export default function Underline() {
             trigger: ref.current,
             start: "top 80%",
             end: "top 50%",
-            scrub: 0.6,
+            scrub: false,
           },
         },
       );
