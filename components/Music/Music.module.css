@@ -15,7 +15,7 @@
   margin: 0;
   padding: 1rem 1rem 0.75rem;
   color: var(--ink);
-  background: var(--paper) url("/texture-1200-0.png") center / 600px;
+  background: var(--paper) url("/texture-1200.webp") center / 600px;
   background-blend-mode: multiply;
   filter: var(--shadow);
 
@@ -60,7 +60,7 @@
 .feature {
   margin: 0;
   padding: 0.9rem 0.9rem 0;
-  background: var(--paper) url("/texture-1200-0.png") center / 600px;
+  background: var(--paper) url("/texture-1200.webp") center / 600px;
   background-blend-mode: multiply;
   filter: var(--shadow);
   transform: rotate(0deg);
@@ -189,7 +189,7 @@
   cursor: pointer;
   color: var(--ink);
   text-align: left;
-  background: var(--paper) url("/texture-1200-0.png") center / 600px;
+  background: var(--paper) url("/texture-1200.webp") center / 600px;
   background-blend-mode: multiply;
   box-shadow: 0 1px 2px rgb(45 36 28 / 0.3), 0 6px 12px rgb(45 36 28 / 0.14);
   transform: rotate(var(--tilt));

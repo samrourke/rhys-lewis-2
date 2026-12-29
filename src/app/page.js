@@ -102,14 +102,21 @@ export default function Home() {
         aria-label="Forever Changed, the new album"
       >
         {/* Same layer as the portrait, so the name and the face move as one */}
-        <Copy x={5} y={0} width={90} mobile={{ x: 5, y: 0, width: 90 }}>
+        <Copy
+          x={5}
+          y={0}
+          width={90}
+          reveal="load"
+          mobile={{ x: 5, y: 0, width: 90 }}
+        >
           <h1 className={styles.logo}>
             <Image
               src="/rhys-logo.png"
               height={752}
               width={9000}
               alt="Rhys Lewis"
-              priority
+              sizes="90vw"
+              preload
             />
           </h1>
         </Copy>
@@ -132,6 +139,7 @@ export default function Home() {
             height={752}
             width={9000}
             alt="Forever Changed"
+            sizes="90vw"
           />
           <p className={styles.lockupLine}>Out now</p>
 

@@ -10,7 +10,7 @@
   padding: clamp(4rem, 8vw, 7rem) clamp(1.25rem, 4vw, 4rem) 1.5rem;
   color: var(--cream);
   /* Same paper texture as the prints, tinted blue */
-  background: var(--text) url("/texture-1200-0.png") center / 600px;
+  background: var(--text) url("/texture-1200.webp") center / 600px;
   background-blend-mode: multiply;
 }
 
@@ -143,16 +143,16 @@
   aspect-ratio: 9000 / 752;
   width: 100%;
   background: currentColor;
-  -webkit-mask: url("/rhys-logo.png") center / contain no-repeat;
-  mask: url("/rhys-logo.png") center / contain no-repeat;
+  -webkit-mask: url("/rhys-logo-stencil.webp") center / contain no-repeat;
+  mask: url("/rhys-logo-stencil.webp") center / contain no-repeat;
 }
 
 .album {
   aspect-ratio: 9000 / 752;
   width: 100%;
   background: currentColor;
-  -webkit-mask: url("/album-title.png") center / contain no-repeat;
-  mask: url("/album-title.png") center / contain no-repeat;
+  -webkit-mask: url("/album-title-stencil.webp") center / contain no-repeat;
+  mask: url("/album-title-stencil.webp") center / contain no-repeat;
   margin-top: -3rem;
 }
 

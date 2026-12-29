@@ -8,6 +8,7 @@
 :root {
   /* Colours — override per project */
   --background: #ECE6D9;
+  --page: #e4e4e2; /* average colour of the paper texture, shown until it loads */
   --foreground: #39322C;
   --text: #375e88;
   --accent: #a3402f; /* hovers + focus outlines; the sold-out stamp red */
@@ -15,6 +16,7 @@
   /* Typography */
   --font-sans:    var(--font-body), Arial, Helvetica, sans-serif;
   --font-serif:   var(--font-display), Georgia, serif;
+  --font-caps:    var(--font-title), Georgia, serif;
   --font-mono:    ui-monospace, 'Cascadia Code', monospace;
 
   /* Fluid type scale */
@@ -62,7 +64,7 @@ html {
 
 body {
   min-height: 100dvh;
-  background:  var(--background);
+  background:  var(--page);
   color:      var(--text);
   font-family: var(--font-sans);
   font-size:   var(--fs-body);
@@ -70,7 +72,7 @@ body {
   -webkit-font-smoothing:  antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
-  background-image: url('/texture-1200-0.png');
+  background-image: url('/texture-1200.webp');
   background-repeat: repeat;
 }
 

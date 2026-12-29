@@ -25,6 +25,10 @@ export const DEPTHS = {
 // The distance includes the trigger's own height: without it, tall and short
 // things on the same layer move at different speeds and slide apart.
 // Call inside useGSAP so it's cleaned up automatically.
+//
+// The CSS on .parallax (Photo and Copy) works out the same position for an
+// unscrolled page, so nothing jumps when this takes over. Change the maths in
+// one and you need to change the other.
 export function addParallax(target, trigger, depth) {
   const { speed } = DEPTHS[depth];
   const travel = () => speed * (window.innerHeight + trigger.offsetHeight);

@@ -1,9 +1,10 @@
 /* Positioned exactly like a Photo (see components/Photo/photo.module.css) */
 .anchor {
   --width: calc(var(--w) * 1vw);
+  --top: calc(var(--y) * var(--y-scale, 1) * var(--y-unit, 1vh));
 
   position: absolute;
-  top: calc(var(--y) * var(--y-scale, 1) * var(--y-unit, 1vh));
+  top: var(--top);
   left: min(calc(var(--x) * 1%), calc(100% - var(--width) - 2vw));
   width: var(--width);
   color: #375e88;
@@ -11,8 +12,24 @@
 
 .parallax {
   will-change: transform;
+  /* Where the parallax puts things on an unscrolled page, so nothing jumps when
+   * the JS takes over (same sums as addParallax in src/lib/depth.js) */
+  --rest: calc(50vh - var(--top) - 50%);
+  transform: translateY(calc(var(--speed) * var(--rest)));
+}
 
-  
+/* No parallax here, so only the top of the page needs the offset */
+@media (scripting: none) or (prefers-reduced-motion: reduce) {
+  .parallax {
+    transform: translateY(calc(var(--speed) * max(0px, var(--rest))));
+  }
+}
+
+/* Hide what the JS is about to reveal, so nothing flashes before it starts */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .parallax > * {
+    opacity: 0;
+  }
 }
 
 /* ── Text styles ─────────────────────────────────────────── */
@@ -69,7 +86,7 @@
 @media (max-width: 760px) {
   .anchor {
     --width: var(--mw, min(calc(var(--w) * 1.6vw), 90vw));
-    top: var(--my, calc(var(--y) * var(--y-scale, 1) * var(--y-unit, 1vh)));
+    --top: var(--my, calc(var(--y) * var(--y-scale, 1) * var(--y-unit, 1vh)));
     left: min(var(--mx, calc(var(--x) * 0.7%)), calc(100% - var(--width) - 4vw));
   }
 }

@@ -1,8 +1,7 @@
 import Chapter from "@/components/Chapter/Chapter";
 import Panel from "@/components/Panel/Panel";
 import Photo from "@/components/Photo/photo";
-import Copy from "@/components/Copy/Copy";
-import copy from "@/components/Copy/Copy.module.css";
+import Title from "@/components/Title/Title";
 import SpotifySleeve from "./SpotifySleeve";
 import VideoBook from "./VideoBook";
 import { spotify, videos } from "@/src/data/music";
@@ -10,9 +9,9 @@ import { spotify, videos } from "@/src/data/music";
 const PORTRAIT = 1591 / 2400;
 
 /*
- * Two still panels in a zig-zag: the Spotify sleeve on the right beside
- * the heading, then the video book across the middle. Prints fill the
- * gaps either side. Same props as the home page; y is in vw (`scaled`).
+ * The title runs the full width, then two still panels in a zig-zag: the
+ * Spotify sleeve on the right and the video book across the middle. One
+ * print slips behind the title, another fills the gap beside the sleeve. Same props as the home page; y is in vw (`scaled`).
  */
 const PHOTOS = [
   // {
@@ -31,22 +30,22 @@ const PHOTOS = [
     alt: "",
     ratio: PORTRAIT,
     depth: "far",
-    x: 9,
-    y: 59,
-    width: 14,
-    rotate: 3,
-    mobile: { x: 5, y: 58, width: 30 },
+    x: 25,
+    y: 5,
+    width: 13,
+    rotate: -1.5,
+    mobile: { x: 19, y: 4, width: 22 },
   },
   {
     image: "/photos/dance.jpg",
     alt: "",
     ratio: 2400 / 1702,
     depth: "far",
-    x: 72,
-    y: 46,
+    x: 7,
+    y: 33,
     width: 24,
-    rotate: 2,
-    mobile: { x: 6, y: 81, width: 52 },
+    rotate: -2,
+    mobile: { x: 6, y: 90, width: 46 },
   },
   // {
   //   image: "/photos/rhysProfileLeft.jpg",
@@ -66,20 +65,15 @@ const PHOTOS = [
  * on its own page as the <h1>, via `headingLevel={1}`.
  */
 export default function MusicChapter({ headingLevel = 2 }) {
-  const Heading = `h${headingLevel}`;
-
   return (
     <Chapter id="listen" label="Music" height={98} mobileHeight={100} scaled>
       {PHOTOS.map((p) => (
         <Photo key={p.image} {...p} />
       ))}
 
-      <Copy x={8} y={4} width={44} mobile={{ x: 6, y: 4, width: 60 }}>
-        {/* <p className={copy.eyebrow}>Listen</p> */}
-        <Heading className={copy.huge}>Music</Heading>
-      </Copy>
+      <Title word="Music" level={headingLevel} />
 
-      <Panel x={36} y={18} width={48} mobile={{ y: 26 }}>
+      <Panel x={36} y={26} width={48} mobile={{ y: 24 }}>
         <SpotifySleeve {...spotify} />
       </Panel>
 

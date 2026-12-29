@@ -1,11 +1,14 @@
 "use client";
 
-import { useId, useRef } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import { preload } from "react-dom";
+import { getImageProps } from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import styles from "./photo.module.css";
 import { DEPTHS, addParallax, placement } from "@/src/lib/depth";
+import { loadImage, markHeroReady, whenHeroReady } from "@/src/lib/intro";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -18,6 +21,20 @@ const BLOTS = Array.from({ length: 16 }, (_, i) => ({
   x: (i % 4) * 25 - 2.5,
   y: Math.floor(i / 4) * 25 - 2.5,
 }));
+
+// SVG images can't use srcset, so ask Next for one compressed file, big enough
+// for a sharp print on a large retina laptop (it serves twice this width).
+function optimised(src, width, ratio) {
+  const w = Math.min(Math.round(width * 17.28), 1024);
+  const { props } = getImageProps({
+    src,
+    alt: "",
+    width: w,
+    height: Math.round(w / ratio),
+    quality: 95, // keeps the film grain; allowed in next.config.js
+  });
+  return props.src;
+}
 
 export default function Photo({
   image,
@@ -33,14 +50,58 @@ export default function Photo({
 }) {
   const anchorRef = useRef(null);
   const parallaxRef = useRef(null);
-  const { z } = DEPTHS[depth];
+  const photoRef = useRef(null);
+  const { z, speed } = DEPTHS[depth];
+
+  const onLoad = reveal === "load";
+  const src = optimised(image, width, ratio);
+  const [ready, setReady] = useState(false);
+
+  // The hero starts downloading straight from the HTML
+  if (onLoad) preload(src, { as: "image", fetchPriority: "high" });
+
+  // Everything else waits until you're within a screen and a half of it
+  useEffect(() => {
+    let active = true;
+    const load = () =>
+      loadImage(src).then(() => {
+        if (active) setReady(true);
+        if (onLoad) markHeroReady();
+      });
+
+    if (onLoad) {
+      load();
+      return () => {
+        active = false;
+      };
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        load();
+      },
+      { rootMargin: "150% 0px" },
+    );
+    observer.observe(anchorRef.current);
+
+    return () => {
+      active = false;
+      observer.disconnect();
+    };
+  }, [src, onLoad]);
 
   // SVG ids are global, so give each photo its own
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, "");
 
   useGSAP(
     () => {
+      // With reduced motion the CSS shows the finished print, standing still
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
       const blots = gsap.utils.toArray("[data-blot]");
+      let active = true;
 
       // Start every blot as a small, invisible seed, scattered a little
       gsap.set(blots, {
@@ -54,8 +115,8 @@ export default function Photo({
 
       // 1. Develop: on load for the first screen, otherwise tied to scroll
       const develop =
-        reveal === "load"
-          ? gsap.timeline({ delay: 0.2 })
+        onLoad
+          ? gsap.timeline({ delay: 0.4, paused: true })
           : gsap.timeline({
               scrollTrigger: {
                 trigger: anchorRef.current,
@@ -67,7 +128,7 @@ export default function Photo({
 
       // The portrait develops from the middle out, so the face comes first
       const order =
-        reveal === "load" ? { from: "center", grid: [4, 4] } : { from: "random" };
+        onLoad ? { from: "center", grid: [4, 4] } : { from: "random" };
 
       develop
         .to(blots, {
@@ -87,8 +148,22 @@ export default function Photo({
           0,
         );
 
+      // Swap to a plain image when finished, and back if you scroll up again
+      develop.eventCallback("onUpdate", () => {
+        photoRef.current?.toggleAttribute(
+          "data-developed",
+          develop.progress() === 1,
+        );
+      });
+
+      if (onLoad) whenHeroReady().then(() => active && develop.play());
+
       // 2. Parallax: drift through the photo's layout position
       addParallax(parallaxRef.current, anchorRef.current, depth);
+
+      return () => {
+        active = false;
+      };
     },
     { scope: anchorRef },
   );
@@ -102,12 +177,19 @@ export default function Photo({
         ...placement({ x, y, width, mobile }),
         "--rot": `${rotate}deg`,
         "--ratio": ratio,
+        "--speed": speed,
         zIndex: z,
       }}
     >
       <div ref={parallaxRef} className={styles.parallax}>
         <div className={styles.frame}>
-          <svg className={styles.photo} role="img" aria-label={alt}>
+          <svg
+            ref={photoRef}
+            className={styles.photo}
+            role="img"
+            aria-label={alt}
+            data-ready={ready}
+          >
             <defs>
               {/* Blurred, washed-out "undeveloped" look */}
               <filter
@@ -138,6 +220,7 @@ export default function Photo({
                     <image
                       key={i}
                       data-blot
+                      className={styles.blot}
                       href={b.href}
                       x={`${b.x}%`}
                       y={`${b.y}%`}
@@ -151,14 +234,16 @@ export default function Photo({
 
             {/* Blurred copy underneath, sharp copy on top through the blots */}
             <image
-              href={image}
+              className={styles.undeveloped}
+              href={onLoad || ready ? src : undefined}
               width="100%"
               height="100%"
               preserveAspectRatio="xMidYMid slice"
               filter={`url(#undeveloped-${id})`}
             />
             <image
-              href={image}
+              className={styles.sharp}
+              href={onLoad || ready ? src : undefined}
               width="100%"
               height="100%"
               preserveAspectRatio="xMidYMid slice"

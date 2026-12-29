@@ -30,13 +30,14 @@ export default function SmoothScroll({ children }) {
       easing: (t) => 1 - Math.pow(1 - t, 3), // easeOutCubic
       wheelMultiplier: 0.8,
       smoothWheel: true,
-      autoRaf: true,
     });
 
     lenisRef.current = lenis;
     window.__lenis = lenis;
 
     // Drive Lenis from GSAP's ticker so ScrollTrigger stays in sync.
+    // Don't also set `autoRaf`: every manual raf() call would start another
+    // loop, and they pile up for as long as you keep scrolling.
     lenis.on("scroll", ScrollTrigger.update);
 
     const update = (time) => lenis.raf(time * 1000);

@@ -1,0 +1,46 @@
+/* Positioned like a Photo (see components/Photo/photo.module.css) */
+.anchor {
+  position: absolute;
+  top: calc(var(--y) * var(--y-unit, 1vh));
+  left: calc(var(--x) * 1%);
+  width: calc(var(--w) * 1vw);
+  color: var(--text);
+  pointer-events: none;
+}
+
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+/* Spread across the full width, like the album title */
+.title {
+  display: flex;
+  justify-content: space-evenly;
+  margin: 0;
+  font-family: var(--font-caps);
+  font-size: 12vw;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 0.8;
+  text-transform: uppercase;
+}
+
+.title span {
+  display: inline-block;
+  filter: var(--ink);
+  will-change: transform; /* keeps the ink filter from redrawing every frame */
+}
+
+@media (max-width: 760px) {
+  .anchor {
+    top: var(--my);
+    left: var(--mx);
+    width: var(--mw);
+  }
+
+  .title {
+    font-size: 23vw;
+  }
+}

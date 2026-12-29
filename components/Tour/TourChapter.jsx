@@ -1,15 +1,15 @@
 import Chapter from "@/components/Chapter/Chapter";
 import Panel from "@/components/Panel/Panel";
 import Photo from "@/components/Photo/photo";
-import Copy from "@/components/Copy/Copy";
-import copy from "@/components/Copy/Copy.module.css";
+import Title from "@/components/Title/Title";
 import Dates from "./Dates";
 import { artist, tourDates } from "@/src/data/tour";
 
 const PORTRAIT = 1591 / 2400;
 
 /*
- * Prints that frame the dates. Same props as on the home page.
+ * Prints that frame the dates. Same props as on the home page; y is in vw
+ * (`scaled`), so the gaps hold in any window shape.
  * Far prints sit behind the tickets, close ones overlap their edges
  * (clicks pass straight through them).
  */
@@ -39,10 +39,10 @@ const PHOTOS = [
   {
     image: "/photos/rhysLive.jpeg",
     alt: "",
-    ratio: PORTRAIT,
-    depth: "far",
-    x: 65,
-    y: 22,
+    ratio: 387 / 516,
+    depth: "close",
+    x: 66,
+    y: 23,
     width: 20,
     rotate: 2,
     mobile: { x: 6, y: 120, width: 40 },
@@ -53,7 +53,7 @@ const PHOTOS = [
     ratio: 2400 / 1611,
     depth: "middle",
     x: 66,
-    y: 106,
+    y: 62,
     width: 24,
     rotate: -2,
     mobile: { x: 30, y: 150, width: 56 },
@@ -65,20 +65,15 @@ const PHOTOS = [
  * /tour (as the page's <h1>, via `headingLevel={1}`).
  */
 export default function TourChapter({ headingLevel = 2 }) {
-  const Heading = `h${headingLevel}`;
-
   return (
-    <Chapter id="tour" label="Tour" height={140} mobileHeight={185}>
+    <Chapter id="tour" label="Tour" height={82} mobileHeight={185} scaled>
       {PHOTOS.map((p) => (
         <Photo key={p.image} {...p} />
       ))}
 
-      <Copy x={8} y={6} width={50} mobile={{ x: 6, y: 4, width: 60 }}>
-        {/* <p className={copy.eyebrow}>Live</p> */}
-        <Heading className={copy.huge}>Live</Heading>
-      </Copy>
+      <Title word="Live" level={headingLevel} />
 
-      <Panel x={10} y={40} width={44} mobile={{ y: 26 }}>
+      <Panel x={10} y={28} width={44} mobile={{ y: 24 }}>
         <Dates />
       </Panel>
     </Chapter>

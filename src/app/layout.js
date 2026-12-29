@@ -4,7 +4,7 @@ import Footer from "@/components/Footer/Footer";
 import SmoothScroll from "@/components/SmoothScroll/SmoothScroll";
 import JsonLd from "@/components/JsonLd/JsonLd";
 import { site } from "@/src/config/site";
-import { sans, display } from "./fonts";
+import { sans, display, caps } from "./fonts";
 
 import "./globals.css";
 
@@ -76,7 +76,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang={site.lang} className={`${sans.variable} ${display.variable}`}>
+    <html lang={site.lang} className={`${sans.variable} ${display.variable} ${caps.variable}`}>
       <body>
         <JsonLd />
         <a href="#main" className="skipLink">

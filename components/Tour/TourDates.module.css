@@ -21,7 +21,7 @@
   display: grid;
   grid-template-columns: 5.5rem 1fr var(--stub);
   color: var(--ink);
-  background: var(--paper) url("/texture-1200-0.png") center / 600px;
+  background: var(--paper) url("/texture-1200.webp") center / 600px;
   background-blend-mode: multiply;
   transform: rotate(var(--tilt));
   transition: transform 0.35s var(--ease);

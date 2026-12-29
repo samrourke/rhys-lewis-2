@@ -1,7 +1,7 @@
 /*
  * Fonts are self-hosted by next/font — no layout shift, no Google request
  * from the browser. Each font exposes a CSS variable, wired up to
- * --font-sans / --font-serif in globals.css.
+ * --font-sans / --font-serif / --font-caps in globals.css.
  *
  * Swap these per project. For licensed fonts, drop the .woff2 in
  * /public/fonts and use localFont instead:
@@ -15,7 +15,7 @@
  *     weight: "700",
  *   });
  */
-import { Work_Sans, Fraunces } from "next/font/google";
+import { Work_Sans, Fraunces, Cormorant_Garamond } from "next/font/google";
 
 export const sans = Work_Sans({
   subsets: ["latin"],
@@ -27,4 +27,12 @@ export const display = Fraunces({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-display",
+});
+
+// Chapter titles only: the closest match to the album title's lettering
+export const caps = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: "500",
+  display: "swap",
+  variable: "--font-title",
 });
