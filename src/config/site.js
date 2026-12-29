@@ -86,7 +86,7 @@ export const site = {
   nav: [
     { name: "Home", href: "/", id: "home" },
     { name: "Tour", href: "/tour", id: "tour" },
-    { name: "Music", href: "/#listen", id: "listen" },
+    { name: "Music", href: "/music", id: "listen" },
     // External store.
     {
       name: "Store",

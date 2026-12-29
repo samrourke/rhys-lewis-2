@@ -1,0 +1,130 @@
+.paper {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  width: fit-content; /* grows with the table */
+  min-width: 100%;    /* still fills the container when there's room */
+  padding: clamp(1.25rem, 4vw, 3rem);
+  rotate: -0.4deg;
+}
+.sheet,
+.sheetBack {
+  position: absolute;
+  inset: 0;
+  background: #efe6d2 url("/bg.png") center / cover no-repeat;
+}
+
+.sheet {
+  z-index: -1;
+}
+
+/* second sheet peeking out underneath */
+.sheetBack {
+  z-index: -2;
+  rotate: 1.2deg;
+  translate: 4px 5px;
+  background-color: #f9f6ee;
+  background-blend-mode: multiply;
+}
+
+.dates {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+  mix-blend-mode: multiply; /* paper grain shows through the text */
+}
+
+/* column spacing: the middle clamp value is the one to tweak */
+.dates th,
+.dates td {
+  padding: 1.1rem clamp(0.6rem, 2.5vw, 2.25rem);
+  vertical-align: middle;
+}
+
+.dates th:first-child,
+.dates td:first-child {
+  padding-left: 0;
+}
+
+.dates th:last-child,
+.dates td:last-child {
+  padding-right: 0;
+  text-align: right;
+}
+
+.dates th {
+  padding-top: 0;
+  border-bottom: 2px solid var(--text);
+}
+
+.dates td {
+  border-bottom: 1px dashed rgb(45 36 28 / 0.3);
+}
+
+.dates tbody tr:last-child td {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.dates time {
+  white-space: nowrap;
+}
+
+.tape {
+  position: absolute;
+  top: -0.9rem;
+  left: 50%;
+  z-index: 1;
+  width: 6.5rem;
+  height: 1.8rem;
+  translate: -50% 0;
+  rotate: -2deg;
+  background:
+    linear-gradient(90deg, rgb(255 255 255 / 0.25), transparent 15% 85%, rgb(255 255 255 / 0.25)),
+    rgb(227 214 183 / 0.85);
+  /* serrated ends */
+  clip-path: polygon(
+    0 0, 100% 0, 98% 12%, 100% 25%, 98% 37%, 100% 50%, 98% 62%, 100% 75%, 98% 87%,
+    100% 100%, 0 100%, 2% 87%, 0 75%, 2% 62%, 0 50%, 2% 37%, 0 25%, 2% 12%
+  );
+}
+
+@media (max-width: 600px) {
+  .dates,
+  .dates tbody {
+    display: block;
+  }
+
+  .dates thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .dates tbody tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px dashed rgb(45 36 28 / 0.3);
+  }
+
+  .dates tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .dates tbody td {
+    padding: 0.1rem 0;
+    border: 0;
+    grid-column: 1;
+  }
+
+  .dates tbody td:last-child {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: center;
+  }
+}

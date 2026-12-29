@@ -36,7 +36,7 @@
 
 .signUp {
   display: inline-block; /* only the words are clickable, not the full width */
-  margin-top: 4rem;
+  margin-top: 8rem;
   transition: color var(--duration) var(--ease);
 }
 
@@ -48,12 +48,14 @@
   position: relative; /* the underline hangs off the bottom of the words */
   display: inline-block;
   padding-bottom: 0.12em;
+  text-transform: uppercase;
+ 
 }
 
 .signUpNote {
   display: block;
-  margin-top: clamp(1.6rem, 2.6vw, 2.8rem); /* clears the underline */
-  font-size: var(--fs-body);
+  margin-top: clamp(1.6rem, 3vw, 2.8rem); /* clears the underline */
+  font-size: var(--fs-h6);
   line-height: 1.4;
 }
 
