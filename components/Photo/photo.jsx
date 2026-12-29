@@ -36,6 +36,20 @@ function optimised(src, width, ratio) {
   return props.src;
 }
 
+// The blurred, washed-out print that phones fade from. A tiny ready-made file,
+// so nothing is blurred live. A new photo needs one with the same name; without
+// it the print simply fades in from blank paper. To make one:
+//   magick NAME.jpg -resize 240x240 -blur 0x3 -modulate 100,10 \
+//     +level 27%,100% -quality 60 undeveloped/NAME.webp
+const undeveloped = (image) =>
+  image.replace(/([^/]+)\.\w+$/, "undeveloped/$1.webp");
+
+/**
+ * A print that develops as you reach it.
+ *  - Desktop: ink blots spread through a mask, tied to the scroll.
+ *  - Phones: a short fade that plays once. Live masks and blurs are too slow to
+ *    redraw while scrolling in Safari, so it's all plain CSS opacity.
+ */
 export default function Photo({
   image,
   alt = "",
@@ -56,6 +70,7 @@ export default function Photo({
   const onLoad = reveal === "load";
   const src = optimised(image, width, ratio);
   const [ready, setReady] = useState(false);
+  const [seen, setSeen] = useState(onLoad); // phones: has it come into view?
 
   // The hero starts downloading straight from the HTML
   if (onLoad) preload(src, { as: "image", fetchPriority: "high" });
@@ -92,78 +107,95 @@ export default function Photo({
     };
   }, [src, onLoad]);
 
+  // Phones: develop once the print is properly on screen, then stay developed
+  useEffect(() => {
+    if (onLoad) return undefined;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        setSeen(true);
+      },
+      { rootMargin: "0px 0px -25% 0px" },
+    );
+    observer.observe(anchorRef.current);
+    return () => observer.disconnect();
+  }, [onLoad]);
+
   // SVG ids are global, so give each photo its own
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, "");
 
   useGSAP(
     () => {
-      // With reduced motion the CSS shows the finished print, standing still
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      // Desktop only. Phones and reduced motion are handled by the CSS.
+      gsap.matchMedia().add(
+        "(min-width: 761px) and (prefers-reduced-motion: no-preference)",
+        () => {
+          const blots = gsap.utils.toArray("[data-blot]");
+          const photo = photoRef.current;
+          let active = true;
 
-      const blots = gsap.utils.toArray("[data-blot]");
-      let active = true;
-
-      // Start every blot as a small, invisible seed, scattered a little
-      gsap.set(blots, {
-        x: () => gsap.utils.random(-40, 40),
-        y: () => gsap.utils.random(-40, 40),
-        rotation: () => gsap.utils.random(0, 360),
-        scale: 0.3,
-        opacity: 0,
-        transformOrigin: "50% 50%",
-      });
-
-      // 1. Develop: on load for the first screen, otherwise tied to scroll
-      const develop = onLoad
-        ? gsap.timeline({ delay: 0.4, paused: true })
-        : gsap.timeline({
-            scrollTrigger: {
-              trigger: anchorRef.current,
-              start: "top 70%",
-              end: "center 15%",
-              scrub: 1,
-            },
+          // Start every blot as a small, invisible seed, scattered a little
+          gsap.set(blots, {
+            x: () => gsap.utils.random(-40, 40),
+            y: () => gsap.utils.random(-40, 40),
+            rotation: () => gsap.utils.random(0, 360),
+            scale: 0.3,
+            opacity: 0,
+            transformOrigin: "50% 50%",
           });
 
-      // The portrait develops from the middle out, so the face comes first
-      const order = onLoad
-        ? { from: "center", grid: [4, 4] }
-        : { from: "random" };
+          // 1. Develop: on load for the first screen, otherwise tied to scroll
+          const develop = onLoad
+            ? gsap.timeline({ delay: 0.4, paused: true })
+            : gsap.timeline({
+                scrollTrigger: {
+                  trigger: anchorRef.current,
+                  start: "top 70%",
+                  end: "center 15%",
+                  scrub: 1,
+                },
+              });
 
-      develop
-        .to(blots, {
-          scale: () => gsap.utils.random(2.6, 3.4),
-          duration: () => gsap.utils.random(2.2, 3.2),
-          ease: "sine.inOut",
-          stagger: { each: 0.12, ...order },
-        })
-        .to(
-          blots,
-          {
-            opacity: 1,
-            duration: () => gsap.utils.random(1.4, 2),
-            ease: "power1.in",
-            stagger: { each: 0.2, ...order },
-          },
-          0,
-        );
+          // The portrait develops from the middle out, so the face comes first
+          const order = onLoad
+            ? { from: "center", grid: [4, 4] }
+            : { from: "random" };
 
-      // Swap to a plain image when finished, and back if you scroll up again
-      develop.eventCallback("onUpdate", () => {
-        photoRef.current?.toggleAttribute(
-          "data-developed",
-          develop.progress() === 1,
-        );
-      });
+          develop
+            .to(blots, {
+              scale: () => gsap.utils.random(2.6, 3.4),
+              duration: () => gsap.utils.random(2.2, 3.2),
+              ease: "sine.inOut",
+              stagger: { each: 0.12, ...order },
+            })
+            .to(
+              blots,
+              {
+                opacity: 1,
+                duration: () => gsap.utils.random(1.4, 2),
+                ease: "power1.in",
+                stagger: { each: 0.2, ...order },
+              },
+              0,
+            );
 
-      if (onLoad) whenHeroReady().then(() => active && develop.play());
+          // Swap to a plain image when finished, and back if you scroll up again
+          develop.eventCallback("onUpdate", () => {
+            photo.toggleAttribute("data-developed", develop.progress() === 1);
+          });
 
-      // 2. Parallax: drift through the photo's layout position
-      addParallax(parallaxRef.current, anchorRef.current, depth);
+          if (onLoad) whenHeroReady().then(() => active && develop.play());
 
-      return () => {
-        active = false;
-      };
+          // 2. Parallax: drift through the photo's layout position
+          addParallax(parallaxRef.current, anchorRef.current, depth);
+
+          return () => {
+            active = false;
+            photo.removeAttribute("data-developed");
+          };
+        },
+      );
     },
     { scope: anchorRef },
   );
@@ -184,6 +216,30 @@ export default function Photo({
     >
       <div ref={parallaxRef} className={styles.parallax}>
         <div className={styles.frame}>
+          {/* Phones: two plain images, one fading in over the other */}
+          <div
+            className={styles.phonePrint}
+            data-ready={ready}
+            data-seen={seen}
+            data-hero={onLoad || undefined}
+          >
+            {/* eslint-disable @next/next/no-img-element -- already optimised */}
+            <img
+              className={styles.phoneUndeveloped}
+              src={undeveloped(image)}
+              alt=""
+              loading={onLoad ? "eager" : "lazy"}
+            />
+            <img
+              className={styles.phoneSharp}
+              src={onLoad || ready ? src : undefined}
+              alt={alt}
+              decoding="async"
+            />
+            {/* eslint-enable @next/next/no-img-element */}
+          </div>
+
+          {/* Desktop: the ink blots */}
           <svg
             ref={photoRef}
             className={styles.photo}

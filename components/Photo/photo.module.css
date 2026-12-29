@@ -115,10 +115,10 @@
   --lift: 0 24px 50px rgb(var(--shadow-colour) / 0.45);
 }
 
-/* ── Small screens ──────────────────────────────────────────
- * Uses the `mobile` prop's x / y / width when given, otherwise a scaled
- * version of desktop: prints roughly twice as wide so they stay readable.
- */
+.phonePrint {
+  display: none;
+}
+
 /* ── Phones ─────────────────────────────────────────────────
  * One column: prints sit in the page flow, centred and still. A hidden print
  * never comes near the screen, so its image is never downloaded.
@@ -138,5 +138,66 @@
 
   .parallax {
     transform: none;
+  }
+
+  .photo {
+    display: none;
+  }
+
+  .phonePrint {
+    display: block;
+    position: absolute;
+    inset: 0;
+  }
+
+  /* Tones the print down to the paper, as the multiply blend does on desktop,
+   * but as a flat tint that costs nothing to scroll */
+  .phonePrint::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgb(4 3 0 / 0.105);
+  }
+
+  .phonePrint img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+/* Only opacity and transform, which the phone's graphics chip does by itself */
+@media (max-width: 760px) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .phoneUndeveloped,
+  .phoneSharp {
+    opacity: 0;
+  }
+
+  .phoneUndeveloped {
+    transition: opacity 0.6s var(--ease);
+  }
+
+  .phoneSharp {
+    transform: scale(1.04);
+    transition:
+      opacity 1.6s 0.25s ease-in-out,
+      transform 2.2s 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .phonePrint[data-ready="true"] .phoneUndeveloped {
+    opacity: 1;
+  }
+
+  .phonePrint[data-ready="true"][data-seen="true"] .phoneSharp {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* The opening portrait takes its time */
+  .phonePrint[data-hero] .phoneSharp {
+    transition-duration: 2.2s, 2.8s;
+    transition-delay: 0.5s;
   }
 }

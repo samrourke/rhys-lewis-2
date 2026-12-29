@@ -12,11 +12,12 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 // How far each letter starts from the line, in em. Alternating directions, so
 // neighbours always pass each other. Repeats for longer words.
 const OFFSETS = [-0.25, 0.3, -0.1, 0.15, -0.15];
+const PHONE_SPREAD = 0.7; // letters move less on phones
 
 /**
  * A chapter title in the album's spaced capitals. The letters hang at
  * different depths, line up as the title comes into view, hold while you read
- * it, then drift apart again as it leaves.
+ * it, then drift apart again as it leaves. On phones they line up once.
  *
  *  - word:   the title, written normally ("Music"); the CSS capitalises it
  *  - level:  heading level, 1 when the chapter is its own page
@@ -45,11 +46,36 @@ export default function Title({
         ({ conditions }) => {
           if (conditions.still) return; // already lined up
 
-          // Progress runs 0 to 1 as the title crosses the screen. Phones have
-          // less room, so letters move less and stay lined up for longer.
-          const { spread, settle, leave } = conditions.phone
-            ? { spread: 0.7, settle: 0.44, leave: 0.9 }
-            : { spread: 1, settle: 0.36, leave: 0.8 };
+          const letters = gsap.utils.toArray("[data-letter]");
+
+          // Phones: line up once, on a timer. Touch scrolling runs ahead of JS,
+          // so letters tied to the scroll would always wobble behind it.
+          if (conditions.phone) {
+            gsap.fromTo(
+              letters,
+              {
+                y: (i) => `${OFFSETS[i % OFFSETS.length] * PHONE_SPREAD}em`,
+                opacity: 0,
+              },
+              {
+                y: 0,
+                opacity: 1,
+                duration: 1.3,
+                ease: "power3.out",
+                stagger: 0.07,
+                scrollTrigger: {
+                  trigger: anchorRef.current,
+                  start: "top 85%",
+                  once: true,
+                },
+              },
+            );
+            return;
+          }
+
+          // Desktop: progress runs 0 to 1 as the title crosses the screen
+          const settle = 0.36;
+          const leave = 0.8;
 
           const drift = gsap.timeline({
             defaults: { ease: "none" },
@@ -61,8 +87,8 @@ export default function Title({
             },
           });
 
-          gsap.utils.toArray("[data-letter]").forEach((letter, i) => {
-            const offset = OFFSETS[i % OFFSETS.length] * spread;
+          letters.forEach((letter, i) => {
+            const offset = OFFSETS[i % OFFSETS.length];
             drift
               .fromTo(
                 letter,

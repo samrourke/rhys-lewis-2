@@ -46,3 +46,10 @@
     font-size: 23vw;
   }
 }
+
+/* Phones fade the letters in, so hide them until the JS starts */
+@media (max-width: 760px) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .title span {
+    opacity: 0;
+  }
+}
